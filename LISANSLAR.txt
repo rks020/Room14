@@ -79,6 +79,9 @@ Surum 0.9 eklemeleri
   Ortam sesleri (oyun/ses/ortam), korku sesleri (oyun/ses/korku), kalkan, agir adim, kosucu, salter ve elektrik sesleri   ayni yolla sentezlendi (kaynak/muzik9.py)
   Zirh, maske, pala, kalkan, salter, terminal modelleri   bu oyun icin Blender'da yapildi (blender/mob/k6.py)
   Teknisyen Deniz    Microsoft Rocketbox Avatar Library, Medical_Male_01, MIT  https://github.com/microsoft/Microsoft-Rocketbox
+  Asker cesitleri    Microsoft Rocketbox Avatar Library, Military_Male_01 / 02 / 03 (govde, bas, kask, techizat) ve Military_Male_04 (kemer cantalari), MIT
+                     https://github.com/microsoft/Microsoft-Rocketbox  (oyun/karakter/asker_1..3; yeniden boyandi, bayrak/rutbe/isim/amblemler silindi;
+                     bere ve palaska bu oyun icin Blender'da yapildi: blender/ayar/askerler.py)
   Yeni konusmalar    Piper TTS Ingilizce: ljspeech (kamu mali), john, norman, bryce, joe (0.5 surumundeki ayni sesler)
 
 Surum 0.10 eklemeleri
