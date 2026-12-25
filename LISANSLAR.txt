@@ -33,7 +33,7 @@ Pompali sesleri: Free Firearm Sound Library, CC0
 --- Surum 4 ile eklenenler ---
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), hepsi olceklendi, sadelestirildi; esyalar parcalara bolundu:
   El bombasi      "Grenade", DJMaesen (bumstrum)  https://sketchfab.com/3d-models/0d3ae94a74b747c7b725479acdd4fea2
-  Firlatma kolu   "Arms throwing", DJMaesen (bumstrum)  https://sketchfab.com/3d-models/1f9a5c717aae4d0f9b77232b7da4b875  (on kol dokusu degistirildi)
+  Firlatma kolu   "Arms throwing", DJMaesen (bumstrum)  https://sketchfab.com/3d-models/1f9a5c717aae4d0f9b77232b7da4b875  (on kol dokusu degistirildi, renkler silah kollarina uyduruldu)
   Monitor         "Monitor", Microsoft  https://sketchfab.com/3d-models/d80755755dba4169a9605f591296f53e
   Bilgisayar      "Lenovo ThinkCentre M58 Desktop PC (low-poly)", quasplashipu  https://sketchfab.com/3d-models/075ae00eb60d4b1c8aba7d64356b4dce
   Klavye          "Computer Keyboard", Dwayne Savage (DillenBata)  https://sketchfab.com/3d-models/dd09a9f35cc8404db7e8c82eb8ec4f87
@@ -63,7 +63,9 @@ Surum 0.6 eklemeleri
   Hikaye sesleri     Piper TTS Ingilizce: ljspeech (kamu mali), john, norman, bryce, joe
 
 Surum 0.7 eklemeleri
+
   Oda ve dekor modelleri (oyun/mob, 86 adet)  bu oyun icin Blender'da yapildi (kaynak: blender/mob)
+  Yapiskan, flas ve sis bombasi                bu oyun icin Blender'da yapildi (blender/ayar/bombalar.py)
   Tablo, ekran, harita ve pano gorselleri     bu oyun icin uretildi (kaynak/doku7.py)
   Yeni hareketler (irkilme, tekme, dusme, sendeleme, egilme, bakinma)  CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu)
   Konusma ve oturma hareketleri               Microsoft Rocketbox, MIT

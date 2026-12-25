@@ -5,7 +5,7 @@
 #include <godot_cpp/classes/viewport.hpp>
 #include <godot_cpp/classes/font_file.hpp>
 struct Ayar{
-  int kalite=1,olcek=0,fps=0,vsync=1,tam=1,dil=0,kan=2,uzuv=1,zorluk=1,fpsGoster=0,tersY=0; float ses=1,efekt=1,telsiz=1,muzik=.8f,duyar=1,nisanDuyar=1,fov=66,sarsinti=1;
+  int kalite=1,olcek=0,fps=0,vsync=1,tam=1,dil=0,kan=2,uzuv=1,zorluk=1,fpsGoster=0,tersY=0; float ses=1,efekt=1,telsiz=1,muzik=.8f,duyar=1,nisanDuyar=1,fov=66,sarsinti=1,flas=.85f; /* flas: flas bombasinin beyazlama parlakligi */
   static Ayar a; static const char *yol; static bool sessizTest; static void yukle_(); static void kaydet(); static void varsayilan();
   static void uygula(Viewport *v,Environment *e); static void tasarruf(Viewport *v,Environment *e,int t); /* Yuksek kalitede kademeli kisma: 0 tam, 1 ince ayar, 2 yansima da kapali */ static void goruntu(Viewport *v,Environment *e); static void sesler(); static void pencere();
   static float zor(){ return a.zorluk==0?.6f:a.zorluk==2?1.45f:1.f; } };

@@ -15,7 +15,8 @@ void Dusman::sifirla(){ haberler.clear(); sozler.clear(); engeller.clear(); enge
 // --- algi
 std::vector<Dusman::Engel> Dusman::engeller;
 bool Dusman::engelli(Vector3 a,Vector3 b){ Vector3 u=b-a; float l2=u.length_squared(); for(auto &e:engeller){ float k=l2>1e-6f?Math::clamp((float)((e.p-a).dot(u)/l2),0.f,1.f):0.f; if((a+u*k).distance_to(e.p)<e.r) return true; } return false; }
-bool Dusman::oyuncuyuGorur(Vector3 goz){ if(korSure>0||!oyuncu||oyuncu->oldu) return false; Vector3 h=oyuncu->goz(); return !engelli(goz,h)&&gorur(goz,h); }
+float Dusman::sisIci(Vector3 p){ float k=0; for(auto &e:engeller) if(e.id) k=std::max(k,Math::clamp((1-(float)p.distance_to(e.p)/e.r)*2.2f,0.f,1.f)); return k; }
+bool Dusman::oyuncuyuGorur(Vector3 goz){ if(korSure>0||!oyuncu||oyuncu->oldu) return false; Vector3 h=oyuncu->goz(); return (!engelli(goz,h)||goz.distance_to(h)<Denge::d.sisYakin)&&gorur(goz,h); }
 void Dusman::uyan(){ if(kukla||uyanik||!savasan()||bolge>aktif) return; uyanik=true; if(oyuncu&&bilT>20){ bilY=oyuncu->get_global_position()+sapma(Denge::d.haberHata); bilH=Denge::d.haberHata; bilT=.2f; bilK=SOZ; } /* cagrilan takviye: yer kabaca soylenmistir */ if(!donuk) siperSec(false); }
 void Dusman::duy(Vector3 p,float hata,int kaynak,bool sert){ if(kukla||!savasan()||bolge>aktif||(uyanik&&goruyor)) return; if(uyanik&&bilT<.8f&&bilH<=hata) return; // elindeki bilgi daha taze ve kesin
   bilY=p+(hata>0?sapma(hata):Vector3()); bilY.y=p.y; bilT=0; bilH=hata; bilK=kaynak; gezV=false; if(donuk){ uyanik=true; return; }

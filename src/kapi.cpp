@@ -1,4 +1,5 @@
 #include "kapi.h"
+#include "devrik.h"
 #include <godot_cpp/classes/physics_material.hpp>
 #include "efekt.h"
 #include "kirik.h"
@@ -46,7 +47,7 @@ bool Kapi::vur(Vector3 p,Vector3 d,float has,int tip){ // true: mermi delip gece
   hp[n]-=has; delik.push_back(Vector3(l.x,l.y,tip==S_POMPA?rasgele(.022f,.034f):rasgele(.030f,.042f))); if(delik.size()>120) delik.erase(delik.begin()); kirli=true; E->sac("moloz",p,-d); if(tip!=S_POMPA||rasgele(0,1)<.35f) E->cal("dunya/ahsap"+std::to_string(UtilityFunctions::randi_range(0,3)),p,-1,rasgele(.92f,1.08f)); if(hp[n]<=0){ hucreKir(n,d,tip==S_POMPA?4.f:2.4f,true); }
   if(tip==S_POMPA&&!kilitli&&Math::abs(aci)<.1f&&Vector2(l.x-yan*(w-.09f),l.y-1.02f).length()<.17f) ac(p-d*2,true); /* kilide pompali: kapi firlar */ return true; }
 bool Kapi::ozelIste=false;
-void Kapi::ac(Vector3 kim,bool tk){ if(kirik||kilitli) return; if(ozel){ ozelIste=true; return; } Vector3 l=get_global_transform().affine_inverse().xform(kim); float s=l.z>0?1:-1; if(Math::abs(aci)<.05f||tk) hedef=s*yan*(tk?1.95f:1.72f); oyuncuActi=Dusman::oyuncu&&kim.distance_to(Dusman::oyuncu->get_global_position())<.1f; if(oyuncuActi) Dusman::ses(kim,tk?Denge::d.sesTekme:Denge::d.sesKapi,tk); /* yalniz oyuncunun actigi kapi uyarir */ hareket=true; carpti=false; tekmeli=tk; hedefH=tk?11.f:3.6f; dvuruldu.assign(Dusman::hepsi.size(),0); Vector3 p=get_global_transform().xform(Vector3(yan*w*.8f,1,0)); Efekt *E=Efekt::i; if(tk){ hiz=std::copysign(9.f,hedef-aci); E->cal("kir/ahsap"+std::to_string(UtilityFunctions::randi_range(0,3)),p,4,.7f); E->cal("dunya/dusus",p,5,.85f); E->sac("toz",p,Vector3(0,1,0)); } else { E->cal("silah/tufek_surgu",p,-6,.62f); E->cal("dunya/hali1",p,-6,.5f); }
+void Kapi::ac(Vector3 kim,bool tk){ if(kirik||kilitli) return; if(ozel){ ozelIste=true; return; } Vector3 l=get_global_transform().affine_inverse().xform(kim); float s=l.z>0?1:-1; if(Math::abs(aci)<.05f||tk) hedef=s*yan*(tk?1.95f:1.72f); oyuncuActi=Dusman::oyuncu&&kim.distance_to(Dusman::oyuncu->get_global_position())<.1f; if(oyuncuActi) Dusman::ses(kim,tk?Denge::d.sesTekme:Denge::d.sesKapi,tk); /* yalniz oyuncunun actigi kapi uyarir */ hareket=true; carpti=false; tekmeli=tk; Devrik::kapi(get_global_transform().xform(Vector3(yan*w*.5f,0,0)),kim); hedefH=tk?11.f:3.6f; dvuruldu.assign(Dusman::hepsi.size(),0); Vector3 p=get_global_transform().xform(Vector3(yan*w*.8f,1,0)); Efekt *E=Efekt::i; if(tk){ hiz=std::copysign(9.f,hedef-aci); E->cal("kir/ahsap"+std::to_string(UtilityFunctions::randi_range(0,3)),p,4,.7f); E->cal("dunya/dusus",p,5,.85f); E->sac("toz",p,Vector3(0,1,0)); } else { E->cal("silah/tufek_surgu",p,-6,.62f); E->cal("dunya/hali1",p,-6,.5f); }
   if(es&&!es->kirik&&Math::abs(es->hedef)<.05f&&tk){ es->es=nullptr; es->ac(kim,true); es->es=this; } }
 void Kapi::kapat(){ if(kirik) return; hedef=0; hareket=true; tekmeli=false; carpti=false; hedefH=3.4f; }
 void Kapi::supur(){ // tekmelenen kapi arkasindakini savurur
