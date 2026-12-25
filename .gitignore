@@ -1,0 +1,12 @@
+godot-cpp/
+kaynak/
+oyun/.godot/
+blender/doku/
+blender/kontrol/
+*.o
+*.os
+.sconsign*
+orijinal*
+.DS_Store
+__pycache__/
+Kat 14.app/

@@ -1,0 +1,3 @@
+#!/bin/zsh
+# vurbak.sh kat atis(-1 bomba) "ad;ad;..." : esyayi bulur, ates eder; kontrol/vb<kat>.png = once / hemen sonra / durulunca
+cd "$(dirname "$0")"; ./sinirla.sh 100 godot --path oyun --fixed-fps 60 --disable-vsync --windowed -- --kat $1 --tur --vurbak $2 --bak "$3" > blender/kontrol/vb$1.log 2>&1; grep -E "VURBAK|SCRIPT|YOK|signal" blender/kontrol/vb$1.log | sort | uniq -c | head -20; n=$(echo "$3" | tr ';' '\n' | wc -l); L=(); for i in $(seq 0 $((n-1))); do [ -f "$HOME/Library/Application Support/Godot/app_userdata/Kat 14/vb$1_${i}_a.png" ] && L+=(vb$1_${i}_a vb$1_${i}_b vb$1_${i}_d); done; ./serit.sh blender/kontrol/vb$1.png 3 660 $L

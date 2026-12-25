@@ -1,0 +1,94 @@
+KAT 14 - kullanilan malzemeler
+
+Motor        Godot Engine 4.8 (MIT), godot-cpp (MIT), Jolt Physics (MIT)
+Silahlar     "fps animated carbine" ve "fps pistol Animated", DJMaesen (bumstrum), CC BY 4.0
+             https://sketchfab.com/3d-models/62977bb4c53047a185b9f3a0cdf56b87
+             https://sketchfab.com/3d-models/a8cdd6c2e936484aaf67e1786c8320d9
+             Degisiklik: oyuna uyarlandi, dusman tufegi icin sadelestirildi.
+Askerler     "SWAT operator", jeandiz, CC BY 4.0
+             https://sketchfab.com/3d-models/9e82fabf26194896b5ad4a364d864eab
+             Degisiklik: iskelete uyarlandi, sadelestirildi, renklendirildi, amblem ve silahi cikarildi.
+             Kaynak sayfada adi gecen parca sahipleri: ErhanMatur, Bzovius, SrGeneroso, shedmon, Albin, Mayess.
+             Kaynak sayfadaki M4 karabina: bobeer, CC BY (https://skfb.ly/6TsXs); oyunda kullanilmiyor.
+             Yazarin Sketchfab'daki guncel gorunen adi: SpatialNeglect.
+             CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Hareketler   Microsoft Rocketbox Avatar Library iskeleti ve hareket kayitlari (MIT)
+Esyalar      Poly Haven (CC0)
+Dokular      ambientCG (CC0)
+Silah sesi   The Free Firearm Sound Library (CC0)
+             https://opengameart.org/content/the-free-firearm-sound-library
+Telsiz sesi  Piper TTS Ingilizce sesleri: john, norman, bryce (kamu mali), joe (CC0). Ticari kullanima acik.
+             https://huggingface.co/rhasspy/piper-voices
+Efekt dokulari, carpma/adim/cam/ortam sesleri: bu proje icin uretildi.
+
+--- Surum 3 ile eklenenler ---
+Pompali tufek ve kol animasyonlari: "shotgun animated", DJMaesen (bumstrum), CC BY 4.0
+  https://sketchfab.com/3d-models/226237e0f49c4f69a9fc5a78df6a236c  (olcek ve malzeme uyarlandi)
+Ic anatomi ve kopan parcalar: "Skeleton gore model", DJMaesen (bumstrum), CC BY 4.0
+  https://sketchfab.com/3d-models/f80e51109cf04f38869adb1d0de90daa  (kesildi, yeniden boyutlandi, iskelete baglandi)
+Yurume/kosma/egilme hareketleri: 100STYLE veri seti (Ian Mason ve ark.), CC BY 4.0
+  https://zenodo.org/records/8127870  (donguye cevrildi, karakter iskeletine aktarildi)
+Pompali sesleri: Free Firearm Sound Library, CC0
+
+--- Surum 4 ile eklenenler ---
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), hepsi olceklendi, sadelestirildi; esyalar parcalara bolundu:
+  El bombasi      "Grenade", DJMaesen (bumstrum)  https://sketchfab.com/3d-models/0d3ae94a74b747c7b725479acdd4fea2
+  Firlatma kolu   "Arms throwing", DJMaesen (bumstrum)  https://sketchfab.com/3d-models/1f9a5c717aae4d0f9b77232b7da4b875  (on kol dokusu degistirildi)
+  Monitor         "Monitor", Microsoft  https://sketchfab.com/3d-models/d80755755dba4169a9605f591296f53e
+  Bilgisayar      "Lenovo ThinkCentre M58 Desktop PC (low-poly)", quasplashipu  https://sketchfab.com/3d-models/075ae00eb60d4b1c8aba7d64356b4dce
+  Klavye          "Computer Keyboard", Dwayne Savage (DillenBata)  https://sketchfab.com/3d-models/dd09a9f35cc8404db7e8c82eb8ec4f87
+  Kupa            "Coffee Mug (School Project)", Ole Gunnar Isager (FrenchBaguette)  https://sketchfab.com/3d-models/5f5ccee1514c440887c072fae8e0d699
+  Telefon         "Office Phone", maxdragonn (maxdragon)  https://sketchfab.com/3d-models/4176a01b6d0b4d13ad165c0df278a6b5
+  Su sebili       "Water cooler", tboiston  https://sketchfab.com/3d-models/4b88c4c4e94c497ca39f831f374e89fc
+  Yazici          "MFP Office Printer", Red Fox / nokillnando  https://sketchfab.com/3d-models/d55f6fca7c3d45c883bbff770672970d
+Vazo, bust, saat, lamba, televizyon, cop kovasi, sise, kitap: Poly Haven (CC0), parcalara bolundu
+Yarali yuruyusu ve bomba atma hareketi: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), NSF EIA-0196217 destegiyle
+Tum silah sesleri (AR-15, Walther PPQ, Benelli Nova): Free Firearm Sound Library, CC0
+Ciglik sesleri: https://opengameart.org/content/male-gruntyelling-sounds  (sayfada CC0 ve OGA-BY 3.0 secenekleri var; CC0 secildi)
+Kirilma, patlama, inilti sesleri (OpenGameArt, CC0): 75-cc0-breaking-falling-hit-sfx, 100-cc0-sfx, explosion-0, chunky-explosion,
+  muffled-distant-explosion, flash-bang-sound, grunts-male-death-and-pain
+
+--- Surum 5 ile eklenenler ---
+Yazi tipi: Barlow Condensed, The Barlow Project Authors, SIL Open Font License 1.1
+  https://github.com/jpt/barlow  (lisans metni: kaynak/yazi/OFL.txt)
+
+Surum 0.6 eklemeleri
+  Magnum             "revolver animated", DJMaesen (bumstrum), CC BY 4.0  https://sketchfab.com/3d-models/a34b6d0ddc774744bc3567d6afc0878f
+  AK                 "fps AK animated", DJMaesen (bumstrum), CC BY 4.0  https://sketchfab.com/3d-models/b0b1bae40337449189483f6187cf7af7
+  Hafif makineli     "fps smg9 animated", DJMaesen (bumstrum), CC BY 4.0  https://sketchfab.com/3d-models/e77e2cd81dc048b998fd4652da644eb0
+  Keskin nisanci     "sniper animated", DJMaesen (bumstrum), CC BY 4.0  https://sketchfab.com/3d-models/b48999a250b2433da59f705c371a49b2
+  (olcek ve malzeme ayarlari degistirildi; dusman elindeki dis modeller bunlardan turetildi)
+  Yeni silah sesleri Free Firearm Sound Library, CC0 (AK-47, Carl Gustav M45, Mosin Nagant, S&W 642; magnum sesi S&W 642 kaydindan kalinlastirildi)
+  El bombasi sesi    "25 CC0 bang / firework sfx", rubberduck, OpenGameArt, CC0 (islenmis)
+  Hikaye sesleri     Piper TTS Ingilizce: ljspeech (kamu mali), john, norman, bryce, joe
+
+Surum 0.7 eklemeleri
+  Oda ve dekor modelleri (oyun/mob, 86 adet)  bu oyun icin Blender'da yapildi (kaynak: blender/mob)
+  Tablo, ekran, harita ve pano gorselleri     bu oyun icin uretildi (kaynak/doku7.py)
+  Yeni hareketler (irkilme, tekme, dusme, sendeleme, egilme, bakinma)  CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu)
+  Konusma ve oturma hareketleri               Microsoft Rocketbox, MIT
+
+Surum 0.8 eklemeleri
+  Yuzey dokulari (plastik, boyali metal, pas, karton, kagit, kumas, ahsap) ve asinma, cizik, sizinti, leke katmanlari   ambientCG, CC0  https://ambientcg.com
+  Asinma maskeleri (oyun/mob/pis)              bu oyun icin Blender'da pisirildi
+
+Surum 0.9 eklemeleri
+  Muzik (oyun/ses/muzik, 17 parca)             bu oyun icin bestelendi ve sentezlendi; hazir ses ornegi kullanilmadi (kaynak/muzik9.py)
+  Ortam sesleri (oyun/ses/ortam), korku sesleri (oyun/ses/korku), kalkan, agir adim, kosucu, salter ve elektrik sesleri   ayni yolla sentezlendi (kaynak/muzik9.py)
+  Zirh, maske, pala, kalkan, salter, terminal modelleri   bu oyun icin Blender'da yapildi (blender/mob/k6.py)
+  Teknisyen Deniz    Microsoft Rocketbox Avatar Library, Medical_Male_01, MIT  https://github.com/microsoft/Microsoft-Rocketbox
+  Yeni konusmalar    Piper TTS Ingilizce: ljspeech (kamu mali), john, norman, bryce, joe (0.5 surumundeki ayni sesler)
+
+Surum 0.10 eklemeleri
+  Pala savurma ve kalkan darbesi hareketleri   CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), kayitlar 02_05, 02_07, 02_08, 02_09, 143_23
+  Arsiv raflari, koliler, klasorler, plan dolabi, kapi donanimi, pala, sunucu dolabi   bu oyun icin Blender'da yapildi (blender/mob/k10.py)
+  Etiket, karton baskisi ve evrak gorselleri    bu oyun icin uretildi (kaynak/doku10.py)
+  Pala savurma ve kesik sesleri                 bu oyun icin sentezlendi (kaynak/ses10.py)
+
+Surum 0.11 eklemeleri
+  Parcalanma sistemi ve ucusan evrak (src/dagil.cpp, oyun/efekt/kagit.gdshader)   bu oyun icin yazildi
+  Yenilenen etiket, karton baskisi ve evrak gorselleri    bu oyun icin uretildi (kaynak/doku10.py)
+  Karton ve kagit yirtilma sesleri              bu oyun icin sentezlendi (kaynak/ses10.py)
+
+Lisans metinleri bu dosyanin yaninda: godot.txt (Godot, Jolt ve ucuncu taraf bilesenler), godot-cpp-MIT.txt, rocketbox-MIT.txt, barlow-OFL.txt
+CC BY 4.0 metni: https://creativecommons.org/licenses/by/4.0/legalcode

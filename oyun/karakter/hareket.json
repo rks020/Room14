@@ -1,0 +1,138 @@
+{
+ "crouch_idle": {
+  "sure": 6.866666666666666,
+  "hiz": [
+   0.0,
+   0.0
+  ],
+  "yukseklik": 0.422
+ },
+ "gestic_talk_neutral_01": {
+  "sure": 35.56666666666667,
+  "hiz": [
+   0.0,
+   0.0
+  ],
+  "yukseklik": 0.895
+ },
+ "gestic_talk_relaxed_01": {
+  "sure": 32.333333333333336,
+  "hiz": [
+   0.0,
+   0.0
+  ],
+  "yukseklik": 0.895
+ },
+ "idle_look_around_01": {
+  "sure": 4.633333333333334,
+  "hiz": [
+   0.0,
+   -0.0
+  ],
+  "yukseklik": 0.895
+ },
+ "idle_neutral_01": {
+  "sure": 11.666666666666666,
+  "hiz": [
+   0.0,
+   0.0
+  ],
+  "yukseklik": 0.895
+ },
+ "sit_chair_idle_neutral_01": {
+  "sure": 36.1,
+  "hiz": [
+   0.0,
+   0.0
+  ],
+  "yukseklik": 0.591
+ },
+ "crouch_in": {
+  "sure": 4.5,
+  "hiz": [
+   0.0,
+   -0.042
+  ],
+  "yukseklik": 0.895
+ },
+ "crouch_out": {
+  "sure": 4.5,
+  "hiz": [
+   0.0,
+   0.042
+  ],
+  "yukseklik": 0.422
+ },
+ "run_fast_01": {
+  "sure": 0.6,
+  "hiz": [
+   -0.0,
+   -5.839
+  ],
+  "yukseklik": 0.766
+ },
+ "run_injured": {
+  "sure": 0.6666666666666666,
+  "hiz": [
+   -0.0,
+   -3.452
+  ],
+  "yukseklik": 0.799
+ },
+ "run_neutral": {
+  "sure": 0.7666666666666667,
+  "hiz": [
+   -0.0,
+   -3.075
+  ],
+  "yukseklik": 0.872
+ },
+ "run_slow_01": {
+  "sure": 0.7666666666666667,
+  "hiz": [
+   0.0,
+   -2.411
+  ],
+  "yukseklik": 0.835
+ },
+ "run_start": {
+  "sure": 0.6333333333333333,
+  "hiz": [
+   0.0,
+   -0.903
+  ],
+  "yukseklik": 0.895
+ },
+ "run_stop": {
+  "sure": 1.2666666666666666,
+  "hiz": [
+   -0.0,
+   -1.285
+  ],
+  "yukseklik": 0.872
+ },
+ "walk_neutral": {
+  "sure": 1.0666666666666667,
+  "hiz": [
+   0.0,
+   -1.402
+  ],
+  "yukseklik": 0.902
+ },
+ "walk_neutral_01": {
+  "sure": 1.2,
+  "hiz": [
+   -0.0,
+   -1.012
+  ],
+  "yukseklik": 0.898
+ },
+ "sit_stand_up_chair_01": {
+  "sure": 2.5,
+  "hiz": [
+   0.007,
+   -0.169
+  ],
+  "yukseklik": 0.591
+ }
+}
