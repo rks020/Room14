@@ -40,7 +40,7 @@ void Seviye::kutu(const char *m,Vector3 a,Vector3 b){
   auto yi=y.find(m); if(yi==y.end()){ UtilityFunctions::printerr("MALZEME YOK ",m); return; } Yapi &k=yi->second; if(!k.dolu){ k.dolu=true; k.st.instantiate(); k.st->begin(Mesh::PRIMITIVE_TRIANGLES); k.st->set_custom_format(0,SurfaceTool::CUSTOM_RG_FLOAT); k.st->set_material(gor(m,1)); k.govde=memnew(StaticBody3D); k.govde->set_collision_layer(K_DUNYA); k.govde->set_collision_mask(0); k.govde->set_meta("yuzey",k.yuzey); kok->add_child(k.govde); }
   a=T(a); b=T(b); Vector3 c=(a+b)*.5f,h=((b-a)*.5f).abs();
   yuzler(k.st,c,h,k.olcek);
-  if(k.carp){ Ref<BoxShape3D> bs; bs.instantiate(); bs->set_size(h*2); CollisionShape3D *cs=memnew(CollisionShape3D); cs->set_shape(bs); cs->set_position(c); k.govde->add_child(cs); } }
+  if(k.carp){ static const bool ince=OS::get_singleton()->get_cmdline_user_args().has("--incezemin"); if(!ince&&Math::abs(a.y>b.y?a.y:b.y)<.03f&&h.y<.1f&&h.x>.3f&&h.z>.3f){ const float ek=.5f; c.y-=ek; h.y+=ek; } /* zemin levhasi 10 cm: icine itilen govde alttan cikiyordu. Carpismasi asagi dogru 1 m kalinlasir, gorunusu ayni */ Ref<BoxShape3D> bs; bs.instantiate(); bs->set_size(h*2); CollisionShape3D *cs=memnew(CollisionShape3D); cs->set_shape(bs); cs->set_position(c); k.govde->add_child(cs); } }
 void Seviye::duvarX(const char *m,float x0,float x1,float z,float kal,float h){ kutu(m,{x0,0,z-kal/2},{x1,h,z+kal/2}); kutu("supurgelik",{x0,0,z-kal/2-.012f},{x1,.1f,z+kal/2+.012f}); }
 void Seviye::duvarZ(const char *m,float z0,float z1,float x,float kal,float h){ kutu(m,{x-kal/2,0,z0},{x+kal/2,h,z1}); kutu("supurgelik",{x-kal/2-.012f,0,z0},{x+kal/2+.012f,.1f,z1}); }
 void Seviye::panel(Vector3 p,bool ux,float guc,bool golge,bool bozuk){
