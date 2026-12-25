@@ -42,6 +42,7 @@
 {"k8d","K","Karanlığı seversin. Biz de severiz.","You like the dark. So do we."},
 {"k8e","E","Elektrik geldi. Çıkış açık.","Power is back. The exit is open."},
 {"k9h","K","O senin yüzün, yüzbaşı.","That is your face, Captain."},
+{"k10h","K","Bu camın arkasında sen vardın, yüzbaşı. Hep önce sen kıpırdardın.","You stood behind this glass, Captain. You always moved first."},
 {"k11c","D","Ateş etme! Adım Deniz. On dördüncü katın kilidini ben yaptım. Açabilirim.","Do not shoot! My name is Deniz. I built the lock on the fourteenth floor. I can open it."},
 {"k11d","D","Bana bir dakika lazım. Onları benden uzak tut!","I need one minute. Keep them away from me!"},
 {"k11e","D","Yarısı bitti. İçeri girmelerine izin verme!","Halfway there. Do not let them in!"},

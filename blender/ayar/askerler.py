@@ -46,6 +46,12 @@ def gurultu(h, w, o):
     a = rng.normal(size=(max(2, h // o), max(2, w // o))).astype(np.float32); a = np.kron(a, np.ones((o, o), np.float32)); a = np.pad(a, ((0, max(0, h - a.shape[0])), (0, max(0, w - a.shape[1]))), "wrap")[:h, :w]; return bul(bul(a, o), o)
 def yipran(h, w): return 1 + .10 * np.clip(gurultu(h, w, 64) * 2.5, -1, 1) + .06 * np.clip(gurultu(h, w, 16) * 2, -1, 1)
 
+def kivrim(x, y): # maskedeki bol kumas kivrimlari (1200 izgara): boyunda halkalar, agiz ve yanakta caprazlar; -1..1
+    k = np.zeros_like(x, np.float32)
+    for x0, y0, x1, y1, e, g in ((330, 640, 870, 665, 9, 1), (300, 700, 900, 690, 10, 1), (380, 745, 820, 760, 9, .9), (360, 590, 560, 625, 7, .8), (840, 590, 640, 625, 7, .8), (420, 430, 520, 500, 7, .9), (780, 430, 680, 500, 7, .9), (400, 520, 530, 545, 6, .7), (800, 520, 670, 545, 6, .7), (300, 470, 380, 560, 8, .8), (900, 470, 820, 560, 8, .8), (560, 395, 640, 395, 6, .6)):
+        dx_, dy_ = x1 - x0, y1 - y0; L = math.hypot(dx_, dy_); t = ((x - x0) * dx_ + (y - y0) * dy_) / L ** 2; u = ((y - y0) * dx_ - (x - x0) * dy_) / L + 7 * np.sin(t * 5 + x0) * 1.0; b = np.exp(-np.clip(np.abs(t - .5) - .34, 0, None) ** 2 / .012); k += g * b * (np.exp(-(u / e) ** 2) - .75 * np.exp(-((u - e * 1.7) / e) ** 2))
+    return np.clip(k, -1, 1).astype(np.float32)
+
 def kaydet(a, ad, cs, boy):
     h, w = a.shape[:2]
     while w > boy: a = (a[::2, ::2] + a[1::2, ::2] + a[::2, 1::2] + a[1::2, 1::2]) / 4; h, w = a.shape[:2]
@@ -167,7 +173,11 @@ def yap(no):
     if no == 1: r = karis(r, sr(26, 26, 28), cokgen(H, W, [R4(0, 570, 66, 640)]), sade)
     if no == 2: r = karis(r, sr(30, 29, 26), cokgen(H, W, [R4(206, 262, 304, 372), R4(902, 262, 1002, 372)], 4), np.clip(L / .42, .1, 1.7)); r = karis(r, kum * .9, cokgen(H, W, [R4(0, 722, 330, 786), R4(872, 722, 1200, 786)]), np.clip(L / .55, .1, 1.7))
     if no != 1: # ten: kod govdeyi ~1.35 aydinlatiyor, onceden kisilir
-        ten = cokgen(H, W, [R4(0, 780, 320, 1016), R4(878, 780, 1200, 1016)] if no == 2 else [R4(0, 1005, 300, 1200), R4(900, 1005, 1200, 1200)]) * np.clip((bul(c[..., 0], 9) / (bul(c[..., 2], 9) + .01) - 1.35) / .1, 0, 1) * (1 - bkm); d = lin(c); d = (d * .74 + d.mean(2, keepdims=True) * .26) * .62; r = r * (1 - ten[..., None]) + d * ten[..., None]
+        ten = cokgen(H, W, [R4(0, 780, 320, 1016), R4(878, 780, 1200, 1016)] if no == 2 else [R4(0, 1005, 300, 1200), R4(900, 1005, 1200, 1200)]) * np.clip((bul(c[..., 0], 9) / (bul(c[..., 2], 9) + .01) - 1.35) / .1, 0, 1) * (1 - bkm); d = lin(c); d = (d * .74 + d.mean(2, keepdims=True) * .26) * (.62 if no == 2 else .44)
+        if no == 2:
+            ten = np.maximum(ten, cokgen(H, W, [R4(0, 787, 300, 1008), R4(900, 787, 1200, 1008)]))
+            hd = lin(doku(T + "head_color")[int(.33 * 2048):int(.40 * 2048), int(.36 * 2048):int(.42 * 2048)]).reshape(-1, 3).mean(0); hd = (hd * .76 + hd.mean() * .24) / np.array([1.52, 1.56, 1.60], np.float32); lm = d.mean(2); mk = (ten > .5).astype(np.float32); by = lambda k: bul(lm * mk, k) / np.maximum(bul(mk, k), .02); g1, g2 = by(60), by(6); s2 = np.clip(1 + .45 * (g1 / float(lm[mk > .5].mean()) - 1) + .22 * (g2 / g1 - 1) + .20 * (lm / g2 - 1), .55, 1.3); d = np.nan_to_num(hd[None, None] * s2[..., None])
+        r = r * (1 - ten[..., None]) + d * ten[..., None]
     r = karis(r, kum * .62, yb, np.clip(1 + .25 * gurultu(H, W, 2), .6, 1.4)); r = np.clip(r, 0, .75) # bos cirt cirt
     kir = np.clip(gurultu(H, W, 48) * 1.6 - .25, 0, 1)[..., None] * .22; r = r * (1 - kir) + sr(74, 66, 54)[None, None] * kir * .8 + r * kir * .2
     nb = oku(T + "body_normal.tga"); m1 = np.clip(yb * 1.2, 0, 1)[..., None]; nb = nb * (1 - m1 * .8) + np.array([.5, .5, 1], np.float32) * m1 * .8
@@ -176,9 +186,13 @@ def yap(no):
     c = doku(T + "head_color"); H, W = c.shape[:2]; sp = oku(T + "head_specular.tga").mean(2); r = lin(c); r = r * .76 + r.mean(2, keepdims=True) * .24; pu = np.clip(.62 - sp * .55, .3, .8)
     if no == 1: # ortme kar maskesi, goz cevresi acik
         oran = bul(c[..., 0], 3) / (bul(c[..., 2], 3) + .01); bm_ = cokgen(H, W, [[(0, 0), (1200, 0), (1200, 640), (1010, 760), (820, 815), (600, 830), (380, 815), (190, 760), (190, 700), (0, 700)]]) ; goz = cokgen(H, W, [[(470, 325), (505, 300), (560, 312), (572, 345), (530, 364), (480, 356)], [(730, 325), (695, 300), (640, 312), (628, 345), (670, 364), (720, 356)]], 5); bm_ = bm_ * (1 - goz) * np.clip((oran - 1.12) / .1, 0, 1)
-        Y, X = np.mgrid[0:H, 0:W]; org = 1 + .22 * np.sin(X * 2 * pi / 9) * np.sign(np.sin(Y * 2 * pi / 12)) ; Lk = c.mean(2); r = karis(r, sr(27, 28, 31), bm_, np.clip(org * (.45 + 1.0 * bul(Lk, 14) / max(.02, float(Lk[(bm_ > .5)].mean())) * .55), .3, 1.7)); pu = pu * (1 - bm_) + .92 * bm_
+        Y, X = np.mgrid[0:H, 0:W]; org = 1 + .22 * np.sin(X * 2 * pi / 9) * np.sign(np.sin(Y * 2 * pi / 12)) ; Lk = c.mean(2); org = 1 + .10 * np.sin(X * 2 * pi / 14) + .07 * np.sin(Y * 2 * pi / 9); kv = kivrim(X * 1200 / W, Y * 1200 / H); ort = np.clip(bul(Lk, 14) / max(.02, float(Lk[(bm_ > .5)].mean())), .5, 1.5); gy = np.gradient(kv, axis=0) * 2048 / 1200 * W / 2048
+        r = karis(r, sr(67, 68, 71), bm_, np.clip(org * (.62 + .38 * ort) * (1 + .42 * kv) * yipran(H, W), .25, 1.8)); pu = pu * (1 - bm_) + .92 * bm_; kum_n = (bm_, kv, X)
         gz = cokgen(H, W, [[(150, 700), (1200, 700), (1200, 1200), (420, 1200), (400, 1040), (240, 1030), (185, 900), (170, 780)]]) * np.clip((1.3 - oran) / .1, 0, 1); r = r * (1 - gz[..., None]) + (np.clip(lin(c).mean(2), 0, 1) ** 1.15 * .42)[..., None] * gz[..., None]
-    M["face"] = malzeme("face", kaydet(r, "bas", "sRGB", 1024), kaydet(oku(T + "head_normal.tga"), "bas_n", "Non-Color", 1024), kaydet(np.stack([np.ones_like(pu), pu, np.zeros_like(pu)], 2), "bas_orm", "Non-Color", 512))
+    nh = oku(T + "head_normal.tga")
+    if no == 1: # kumas normali: tenin gozenekleri silinir, orme ve kivrim eklenir
+        bm_, kv, X = kum_n; yk = kv * 9 + .38 * np.sin(X * 2 * pi / 14); n2 = np.stack([bul(nh[..., i], 7) for i in range(3)], 2); n2[..., 0] -= np.clip(np.gradient(yk, axis=1) * .55, -.3, .3); n2[..., 1] += np.clip(np.gradient(yk, axis=0) * .55, -.3, .3); nh = nh * (1 - bm_[..., None]) + n2 * bm_[..., None]
+    M["face"] = malzeme("face", kaydet(r, "bas", "sRGB", 1024), kaydet(np.clip(nh, 0, 1), "bas_n", "Non-Color", 1024), kaydet(np.stack([np.ones_like(pu), pu, np.zeros_like(pu)], 2), "bas_orm", "Non-Color", 512))
     if no != 3:
         c = doku(T + "helmet_color"); H, W = c.shape[:2]; s = golge(c, A["kamuf"]) * yipran(H, W); r = kum[None, None] * .92 * s[..., None]; km = cokgen(H, W, [[(0, 0), (1200, 0), (1200, 780), (0, 780)]] if no == 1 else [[(0, 0), (1200, 0), (1200, 770), (0, 770)]]); koyu = np.clip((.24 - bul(c.mean(2), 2)) / .06, 0, 1) if no == 1 else cokgen(H, W, [[(395, 0), (825, 0), (825, 350), (720, 430), (640, 568), (570, 568), (500, 430), (395, 350)]]) * np.clip((.36 - bul(c.mean(2), 3)) / .08, 0, 1); km = km * (1 - koyu); r = r * km[..., None] + (lin(c).mean(2) * .85)[..., None] * (1 - km[..., None]); yk = cokgen(H, W, A["yamaK"], 2); r = karis(r, kum * .7, yk, np.ones((H, W), np.float32)); pu = .84 - .25 * np.clip(1 - km, 0, 1) + .05 * gurultu(H, W, 8)
         M["helmet"] = malzeme("helmet", kaydet(np.clip(r, 0, .7), "kask", "sRGB", 1024), kaydet(oku(T + "helmet_normal.tga"), "kask_n", "Non-Color", 1024), kaydet(np.stack([np.ones_like(pu), pu, np.zeros_like(pu)], 2), "kask_orm", "Non-Color", 512))
