@@ -3,6 +3,8 @@
 #include "oyuncu.h"
 #include "efekt.h"
 #include "denge.h"
+#include "kapi.h"
+#include <godot_cpp/classes/navigation_server3d.hpp>
 #include <godot_cpp/classes/world3d.hpp>
 #include <godot_cpp/classes/physics_direct_space_state3d.hpp>
 #include <godot_cpp/classes/physics_ray_query_parameters3d.hpp>
@@ -37,10 +39,16 @@ int Dusman::atesSiniri(){ return Denge::d.atesSinir+(guc>Denge::d.sinirGuc1)+(gu
 int Dusman::atesEden(const Dusman *haric){ int n=0; for(auto z:hepsi) n+=z!=haric&&z->savasan()&&z->uyanik&&!z->cesit&&z->atSon<.6f; return n; }
 int Dusman::kusatSay(){ int n=0; for(auto z:hepsi) n+=z->savasan()&&z->kusatan; return n; }
 void Dusman::kusatBirak(){ if(!kusatan) return; kusatan=false; if(Dusman *e=bulKim(kusEs)) e->bastiran=false; kusEs=0; }
+// Kusatan, bildigi oyuncu yerine uzak olan kapidan dolanir. Hedef siper gecisin ote yanindaysa git()'in kurdugu yol o kapidan gecen yolla degisir
+std::vector<Dusman::Gecit> Dusman::gecitler;
+void Dusman::kapiSec(){ if(Denge::d.kusatDolan<=0||d!=GIT||yol.size()<2) return; const Vector3 b=get_global_position(),o=tehdit(); for(auto &g:gecitler){ if((b.z-g.z)*(siperP.z-g.z)>=0||Math::abs(b.z-g.z)<.7f) continue; int u=Vector2(g.x[0]-o.x,g.z-o.z).length()>Vector2(g.x[1]-o.x,g.z-o.z).length()?0:1;
+    bool kilit=false; for(auto k:Kapi::hepsi) if(k->kilitli&&Math::abs(k->merkez.z-g.z)<.3f&&Math::abs(k->merkez.x-g.x[u])<1.1f) kilit=true; if(kilit) return;
+    const float yn=b.z>g.z?1.f:-1.f; auto *n=NavigationServer3D::get_singleton(); RID h=get_world_3d()->get_navigation_map(); PackedVector3Array y1=n->map_get_path(h,b,Vector3(g.x[u],0,g.z+yn*.5f),true),y2=n->map_get_path(h,Vector3(g.x[u],0,g.z-yn*.5f),siperP,true); if(y1.size()<1||y2.size()<1||y2[y2.size()-1].distance_to(siperP)>.6f||y1[y1.size()-1].distance_to(y2[0])>1.4f) return;
+    y1.append_array(y2); auto uz=[](const PackedVector3Array &y){ float l=0; for(int i=1;i<y.size();i++) l+=y[i].distance_to(y[i-1]); return l; }; if(uz(y1)>uz(yol)+Denge::d.kusatDolan) return; yol=y1; yolN=1; return; } }
 bool Dusman::kusatDene(){ if(cesit||donuk||kusatan||bastiran||yalniz||kusAra>0||bilT>6||dolT>=0) return false; int n=0; for(auto z:hepsi) n+=z->savasan()&&z->uyanik&&!z->cesit; if(n<2||kusatSay()>=(n>=5?2:1)) return false;
   Dusman *es=nullptr; float en=1e9f; for(auto z:hepsi){ if(z==this||!z->savasan()||!z->uyanik||z->cesit||z->kusatan||z->bastiran||z->yalniz||z->dolT>=0||!z->siperVar||!(z->d==SIPER||z->d==ATES)||z->bilT>6) continue; float p=z->bilT+(z->rol==0?0:3)+(z->sarjor<8?4:0); if(p<en){ en=p; es=z; } } if(!es) return false; // bastiracak kimse yoksa sarilmaz
   Vector3 b=get_global_position(),o=tehdit(); siperSec(true); kusAra=Denge::d.kusatAra; Vector3 x=b-o,y=siperP-o; x.y=y.y=0; if(!siperVar||d!=GIT||x.length()<.5f||y.length()<.5f||x.angle_to(y)<Math::deg_to_rad(Denge::d.kusatAci)) return true; // yandan gecis yok: siradan yer degistirme, soz soylenmez
-  sayac[6]++; kusatan=true; kusT=0; kusEs=es->get_instance_id(); es->bastiran=true; es->basT=0; Vector3 f=o-b,g=siperP-b; bool sag=(-f.z*g.x+f.x*g.z)>0; soyle(this,rasgele(0,1)<.35f?"kusat2":sag?"kusat0":"kusat1",2.4f,sozT>1.5f); return true; }
+  kapiSec(); sayac[6]++; kusatan=true; kusT=0; kusEs=es->get_instance_id(); es->bastiran=true; es->basT=0; Vector3 f=o-b,g=siperP-b; bool sag=(-f.z*g.x+f.x*g.z)>0; soyle(this,rasgele(0,1)<.35f?"kusat2":sag?"kusat0":"kusat1",2.4f,sozT>1.5f); return true; }
 void Dusman::takimAdim(float dt){ for(size_t i=0;i<engeller.size();){ if((engeller[i].kalan-=dt)>0) i++; else engeller.erase(engeller.begin()+i); } if(donuk) return; sozT+=dt; kusAra-=dt;
   for(size_t i=0;i<haberler.size();){ if((haberler[i].t-=dt)>0){ i++; continue; } Haber h=haberler[i]; haberler.erase(haberler.begin()+i); if(Dusman *z=bulKim(h.kim)) if(z->korSure<=0) z->duy(h.p,Denge::d.haberHata,SOZ); }
   for(size_t i=0;i<sozler.size();){ if((sozler[i].t-=dt)>0){ i++; continue; } Soz s=sozler[i]; sozler.erase(sozler.begin()+i); Dusman *z=bulKim(s.kim); if(!z||z->kukla) continue; if(z->goruyor&&s.gormeden){ z->ilkSoz=true; z->habT=0; } /* goruyorsa haberi de verir */ else soyle(z,s.ad,2.2f,true); }
