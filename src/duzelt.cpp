@@ -83,6 +83,7 @@ void Oyun::duzeltTest(float ham){
       isinla(O); if(a==3){ if(t<1.2f){ if(X->uyanik) enY=99; return; } sonuc("engel varken gormez",enY<50&&!X->uyanik,t); a=4; t=0; return; } if(a==4){ if(t<2&&!X->goruyor) return; if(!X->goruyor) UtilityFunctions::print("DZ asker ",X->get_global_position()," durum ",X->durumNo()," uyanik ",X->uyanik," yon ",X->yonu()," P ",P," O ",O," acik ",acik(X->get_global_position(),O)); sonuc("engel kalkinca gorur",X->goruyor,t); X->korEt(1.5f); a=5; t=0; enY=0; return; } if(t<.05f) return; if(t<1.4f){ if(X->goruyor) enY=99; return; } if(t<3.5f&&!X->goruyor) return; sonuc("kor iken gormez, sonra yeniden gorur (hareket ettigi icin gec olabilir)",enY<50,t); son(); return; }
     bitir(); return; }
   if(dz=="bomba"){ bombaTest(ham); return; }
+  if(dz=="sisfps"){ sisOlcum(ham); return; }
   if(dz=="esya"){ esyaTest(ham); return; }
   if(dz=="dusus"){ // --kat 9 --dz dusus : dunya altina isinlama; koruma son saglam yere dondurur
     static Vector3 O; static float en=0; oy->can=100; oy->botAtes=false; oy->botYuru=Vector2(); if(a==0){ if(!navHazir||kartT<3) return; for(auto z:std::vector<Dusman*>(Dusman::hepsi)) z->queue_free(); kuyruk.clear(); a=1; t=0; return; }

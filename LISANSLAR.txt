@@ -96,5 +96,14 @@ Surum 0.12 eklemeleri
   Kumas, fayans, govde dususu ve kapi darbesi sesleri (oyun/ses/dunya: kumas, fayans, dusus0-3, darbe)   bu oyun icin sentezlendi; kayit kullanilmadi (kaynak/ses12.py)
   Ahsap, kumas ve fayans mermi izleri (oyun/efekt/delik_ahsap, delik_kumas, delik_fayans)                 bu oyun icin uretildi (kaynak/ses12.py)
 
+Surum 0.13 eklemeleri
+  Inleme, zorlanma ve nefes sesleri (oyun/ses/insan: hafif, agir, nefes, olum)   gercek kayittan kesildi, sentez yok (kaynak/ses13.py):
+    15 vocal male strain/hurt/pain/jump sounds, CC0   https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds
+    Breathing Tired, CC0                              https://opengameart.org/content/breathing-tired
+    grunts of male death and pain, CC0                https://opengameart.org/content/grunts-male-death-and-pain
+    Male Grunt/Yelling sounds, CC0 secenegi           https://opengameart.org/content/male-gruntyelling-sounds
+  Flas, yapisma ve esya devrilme sesleri (oyun/ses/bomba, oyun/ses/esya)         yukarida adi gecen CC0 kayitlardan (flash-bang-sound, 25-cc0-bang-firework-sfx, 75-cc0-breaking-falling-hit-sfx, 100-cc0-sfx)
+  Bip, sis tislamasi ve teker sesi                                               bu oyun icin sentezlendi (kaynak/ses13.py)
+
 Lisans metinleri bu dosyanin yaninda: godot.txt (Godot, Jolt ve ucuncu taraf bilesenler), godot-cpp-MIT.txt, rocketbox-MIT.txt, barlow-OFL.txt
 CC BY 4.0 metni: https://creativecommons.org/licenses/by/4.0/legalcode

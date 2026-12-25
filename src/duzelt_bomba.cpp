@@ -2,11 +2,15 @@
 #include <godot_cpp/classes/world3d.hpp>
 #include <godot_cpp/classes/physics_direct_space_state3d.hpp>
 #include <godot_cpp/classes/physics_ray_query_parameters3d.hpp>
+#include <godot_cpp/classes/rendering_server.hpp>
+#include <godot_cpp/classes/viewport.hpp>
 #include "oyun.h"
 #include "bomba.h"
 #include "dagil.h"
 #include "devrik.h"
 #include "denge.h"
+#include "ayar.h"
+#include <algorithm>
 #include "kapi.h"
 #include <godot_cpp/classes/scene_tree.hpp>
 #include <godot_cpp/classes/display_server.hpp>
@@ -32,3 +36,9 @@ void Oyun::bombaTest(float ham){
   if(k==DUSMAN_FLAS||k==DUSMAN_SIS){ int tr=k==DUSMAN_FLAS?FL:SI; oy->can=100; if(a==2){ cift(7,10,true); isin(O); bak(-Y); koy(P,-Y); X->duy(O,0,Dusman::SOZ); a=3; t=0; return; } isin(O); if(a==3){ if(t<.5f) return; X->bombaZorla(tr); a=4; t=0; return; } for(auto b:Bomba::hepsi) if(b->tur==tr&&b->dusmanin) x1=1; if(pen){ if(!cekKam){ cekKam=memnew(Camera3D); add_child(cekKam); } cekKam->set_fov(50); Vector3 e=X->get_global_position()+Vector3(0,1.4f,0),y=Vector3(std::sin(X->yonu()+.5f),0,std::cos(X->yonu()+.5f)); cekKam->look_at_from_position(e+y*1.7f,e,{0,1,0}); cekKam->make_current(); if(t>4.8f) oy->kam->make_current(); } if(pen&&f%12==0&&t<1.6f){ resim(String("datis")+String::num_int64(tr)+"_"+String::num_int64((int)(t*10))); } if(t<5) return; if(k==DUSMAN_FLAS) sn("dusman flas atar, kendini kor etmez",x1>0&&X->korSure<=0,x1); else sn("dusman sis atar, sis acilir",x1>0&&!Dusman::engeller.empty(),(int)Dusman::engeller.size()); son(); return; }
   if(k==EL){ if(!pen){ son(); return; } static int j=0; if(a==2){ if(j==0) cift(8,14,true); isin(O); bak(Y); for(int i=0;i<4;i++) oy->bombaN[i]=2; oy->bombaSec=j; if(t<1.f) return; oy->bombaBas(); a=3; t=0; f=0; x1=0; return; } oy->can=100; static const float T[]={.26f,.36f,.46f,.54f}; int n=(int)x1; if(n<4&&t>T[n]){ resim("el"+String::num_int64(j)+"_"+String::num_int64(n)); x1++; } if(t>4.f){ if(++j<4){ a=2; t=0; for(auto b:std::vector<Bomba*>(Bomba::hepsi)) b->queue_free(); return; } son(); } return; }
 }
+// --kat 14 --dz sisfps [--satir N] : sabit cozunurlukte sissiz, sis disinda, sis icinde, iki sis + 8 uyanik esya
+void Oyun::sisOlcum(float ham){ static const char *AD[]={"sissiz","sis disarida","sis icinde","2 sis + 8 esya","2 sis icinde + 8 esya","sissiz (son)"}; const int N=6; static int k=-1; static float t=0; static std::vector<float> F; static double g=0; static Vector3 O,Y; auto *R=RenderingServer::get_singleton(); RID vr=get_viewport()->get_viewport_rid(); t+=ham; oy->can=100; oy->botAtes=false; oy->botYuru=Vector2(); kartT=9; if(!navHazir) return;
+  if(!dny){ if(t<4) return; dny=true; Ayar::a.kalite=2; Ayar::goruntu(get_viewport(),cevre.ptr()); PackedStringArray A=OS::get_singleton()->get_cmdline_user_args(); int z=A.find("--satir"); satir=z>=0?A[z+1].to_int():640; Dusman::donuk=true; float en=0; for(int i=0;i<4000;i++){ Vector3 a=Dusman::noktalar[UtilityFunctions::randi_range(0,(int)Dusman::noktalar.size()-1)]; if(sev->odaBul(a.z)!=2) continue; for(auto &b:Dusman::noktalar){ float m=a.distance_to(b); if(m>en&&m<12&&sev->odaBul(b.z)==2&&gorusAcik(this,a+Vector3(0,1.5f,0),b+Vector3(0,1.f,0))){ en=m; O=a; Y=(b-a).normalized(); } } if(i>60&&en>8) break; } dogdu.assign(dogdu.size(),1); temiz.assign(temiz.size(),1); t=99; UtilityFunctions::print("SISFPS yer ",O," yon ",Y," bos ",en," satir ",(int)satir); }
+  oy->set_global_position(O+Vector3(0,.05f,0)); oy->set_velocity(Vector3()); oy->yaw=std::atan2(-Y.x,-Y.z); oy->pitch=0;
+  if(k>=0){ if(k==3||k==4) for(int i=0;i<8;i++) for(const char *q:{"toplantikoltuk","arsivaraba","e/modern_arm_chair_01","e/plastic_monobloc_chair_01"}) if(Devrik::uyanik()<8) if(auto x=Devrik::ilk(q,i)) Devrik::darbe(x,x->get_global_position()+Vector3(0,.3f,0),Vector3(rasgele(-1,1),0,rasgele(-1,1)),60); if(t>3.2f&&t<9.2f){ F.push_back(ham*1000/Engine::get_singleton()->get_time_scale()); g+=R->viewport_get_measured_render_time_gpu(vr); } if(t>=9.2f&&!F.empty()){ resim("sisf"+String::num_int64(k)); std::sort(F.begin(),F.end()); double s=0; for(float x:F) s+=x; UtilityFunctions::print("SISFPS ",AD[k],": kare ",String::num(s/F.size(),2)," ms, p99 ",String::num(F[(size_t)(F.size()*.99)],2),", gpu ",String::num(g/F.size(),2),", n ",(int)F.size(),", uyanik esya ",Devrik::uyanik()); F.clear(); g=0; t=99; } }
+  if(t<90) return; k++; t=0; for(auto b:std::vector<Bomba*>(Bomba::hepsi)) b->queue_free(); for(const char *c:{"FogVolume","MultiMeshInstance3D"}){ TypedArray<Node> l=find_children("*",c,true,false); for(int i=0;i<l.size();i++) if(auto x=Object::cast_to<Node>(l[i])) if(x->is_class("FogVolume")||x->has_meta("sisbulut")) x->queue_free(); } for(auto z:std::vector<Dusman*>(Dusman::hepsi)) z->queue_free(); if(k>=N){ test=false; get_tree()->quit(); return; } auto at=[&](float m){ Bomba::at(this,O+Y*m+Vector3(0,.2f,0),Vector3(),.05f,false,Denge::B_SIS); }; if(k==1) at(5); if(k==2) at(.4f); if(k==3){ at(4); at(6.5f); } if(k==4){ at(.4f); at(3); } }
