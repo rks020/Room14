@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c51tydkdopx8f"
-path="res://.godot/imported/karabina_0.png-bddb7f3126ce23fedcf42d9573b8f3cf.ctex"
+path.bptc="res://.godot/imported/karabina_0.png-bddb7f3126ce23fedcf42d9573b8f3cf.bptc.ctex"
+path.astc="res://.godot/imported/karabina_0.png-bddb7f3126ce23fedcf42d9573b8f3cf.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7a1f5076d9c82b4435a9018a022f3e2e"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://silah/karabina_0.png"
-dest_files=["res://.godot/imported/karabina_0.png-bddb7f3126ce23fedcf42d9573b8f3cf.ctex"]
+dest_files=["res://.godot/imported/karabina_0.png-bddb7f3126ce23fedcf42d9573b8f3cf.bptc.ctex", "res://.godot/imported/karabina_0.png-bddb7f3126ce23fedcf42d9573b8f3cf.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -43,4 +45,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
