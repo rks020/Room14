@@ -18,6 +18,6 @@ struct Denge{
   float kapiDayan=62,kapiTekme=.86f,kapiDagil=.45f,kapiGoc=.24f;
   // bomba turleri: yeni tur icin B_N'den once bir ad, denge.cpp BAD tablosuna bolum adi ve cfg'ye [bomba_<ad>] eklenir
   enum BombaAd{ B_PARCA,B_YAPISKAN,B_FLAS,B_SIS,B_N }; struct BombaTur{ float fitil=2.7f,yaricap=6,hasar=128,yaricapDusman=7,hasarDusman=190; int adet=5; float sure=0; /* yapiskan: yapistiktan sonra fitil, flas: en uzun korluk, sis: suresi */ int ilkKat=1; /* bu kattan sonra kutulardan cikar */ }; BombaTur bomba[B_N]={{},{5,5.2f,120,6,230,3,2,2},{1.5f,11,0,12,0,3,4.5f,3},{1.5f,3.2f,0,3.2f,0,3,12,4}};
-  float dusFlas=.20f,dusSis=.15f,sisYakin=1.8f; int dusOzelKat=4; float dusOyMes=.74f; int askerModel[4]={-1,0,0,-1},askerIlk[4]={1,1,1,1},askerSon[4]={14,14,14,14}; /* dusman oyuncuya bundan cok sokulmaz: duran oyuncuyu surukleyip esyaya sikistirirdi */
+  float dusFlas=.20f,dusSis=.15f,sisYakin=1.8f; int dusOzelKat=4; float dusOyMes=.74f,boyFark=.04f; int askerModel[4]={-1,0,0,-1},askerIlk[4]={1,1,1,1},askerSon[4]={14,14,14,14}; /* dusman oyuncuya bundan cok sokulmaz: duran oyuncuyu surukleyip esyaya sikistirirdi */
   struct SilahOz{ int ilkKat=1,kap=1,yedek=0,azami=0; bool var=false; char model[40]={0}; }; static const int SILAH_N=13; SilahOz oz[SILAH_N]; /* oyuncu kurulmadan bilinmesi gerekenler: yeni oyun, katta bulunan silah */
   static Denge d; static void yukle_(); static void silahlar(struct Silah *s,class Oyuncu *o); static void yaz(); };

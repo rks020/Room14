@@ -1,0 +1,154 @@
+{
+ "govde": {
+  "asker_1": [
+   "",
+   "yuz_m1",
+   "yuz_m2",
+   "yuz_m3",
+   "yuz_02",
+   "yuz_04",
+   "yuz_06",
+   "yuz_07",
+   "yuz_10",
+   "yuz_12"
+  ],
+  "asker_2": [
+   "",
+   "yuz_03",
+   "yuz_08",
+   "yuz_12",
+   "yuz_13",
+   "yuz_14"
+  ],
+  "asker_3": [
+   "",
+   "yuz_01",
+   "yuz_04",
+   "yuz_05",
+   "yuz_09",
+   "yuz_11",
+   "yuz_14"
+  ]
+ },
+ "yuz": {
+  "yuz_01": "yasli, kir tam sakal",
+  "yuz_02": "esmer, tam sakal, isli yuz",
+  "yuz_03": "kel, kirli sakal",
+  "yuz_04": "orta yas, biyik, acik alin",
+  "yuz_05": "kumral, biyik+keci",
+  "yuz_06": "siyah, temiz",
+  "yuz_07": "esmer, keci sakal",
+  "yuz_08": "50 yas, temiz, kasta yara izi",
+  "yuz_09": "60 yas, kir sac, temiz",
+  "yuz_10": "bugday, ince biyik, kazinmis",
+  "yuz_11": "kalin kas, kirli sakal, yanakta yara izi",
+  "yuz_12": "genc, kirli sakal",
+  "yuz_13": "genc, kizil, ince yuz",
+  "yuz_14": "genis yuz, hafif kirli sakal",
+  "yuz_m1": "zeytin maske, gozluk kaskta",
+  "yuz_m2": "siyah maske, gozluk gozde",
+  "yuz_m3": "kum maske, gozluk kaskta"
+ },
+ "boy": [
+  0.95,
+  1.05
+ ],
+ "en": [
+  0.96,
+  1.06
+ ],
+ "esleme": [
+  [
+   "asker_1",
+   null
+  ],
+  [
+   "asker_1",
+   "yuz_m1"
+  ],
+  [
+   "asker_1",
+   "yuz_m2"
+  ],
+  [
+   "asker_1",
+   "yuz_m3"
+  ],
+  [
+   "asker_1",
+   "yuz_02"
+  ],
+  [
+   "asker_1",
+   "yuz_04"
+  ],
+  [
+   "asker_1",
+   "yuz_06"
+  ],
+  [
+   "asker_1",
+   "yuz_07"
+  ],
+  [
+   "asker_1",
+   "yuz_10"
+  ],
+  [
+   "asker_1",
+   "yuz_12"
+  ],
+  [
+   "asker_2",
+   null
+  ],
+  [
+   "asker_2",
+   "yuz_03"
+  ],
+  [
+   "asker_2",
+   "yuz_08"
+  ],
+  [
+   "asker_2",
+   "yuz_12"
+  ],
+  [
+   "asker_2",
+   "yuz_13"
+  ],
+  [
+   "asker_2",
+   "yuz_14"
+  ],
+  [
+   "asker_3",
+   null
+  ],
+  [
+   "asker_3",
+   "yuz_01"
+  ],
+  [
+   "asker_3",
+   "yuz_04"
+  ],
+  [
+   "asker_3",
+   "yuz_05"
+  ],
+  [
+   "asker_3",
+   "yuz_09"
+  ],
+  [
+   "asker_3",
+   "yuz_11"
+  ],
+  [
+   "asker_3",
+   "yuz_14"
+  ]
+ ]
+}

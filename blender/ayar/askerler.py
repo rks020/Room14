@@ -228,4 +228,5 @@ def yap(no):
     bpy.ops.export_scene.gltf(filepath=f, use_selection=True, export_animations=False, export_image_format="JPEG", export_jpeg_quality=92, export_vertex_color="NONE"); u = {}
     for p in me.data.polygons: k = sira[p.material_index].name; u[k] = u.get(k, 0) + len(p.vertices) - 2
     print("ASKER", no, u, "toplam", sum(u.values()), "boy", round(max(v.co.z for v in me.data.vertices), 3), "MB", round(os.path.getsize(f) / 1e6, 1))
-for n in ([int(x) for x in sys.argv[sys.argv.index("--") + 1:]] if "--" in sys.argv else [1, 2, 3]): yap(n)
+if __name__ == "__main__":
+    for n in ([int(x) for x in sys.argv[sys.argv.index("--") + 1:]] if "--" in sys.argv else [1, 2, 3]): yap(n)

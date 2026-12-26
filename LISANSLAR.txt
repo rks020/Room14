@@ -82,6 +82,10 @@ Surum 0.9 eklemeleri
   Asker cesitleri    Microsoft Rocketbox Avatar Library, Military_Male_01 / 02 / 03 (govde, bas, kask, techizat) ve Military_Male_04 (kemer cantalari), MIT
                      https://github.com/microsoft/Microsoft-Rocketbox  (oyun/karakter/asker_1..3; yeniden boyandi, bayrak/rutbe/isim/amblemler silindi;
                      bere ve palaska bu oyun icin Blender'da yapildi: blender/ayar/askerler.py)
+  Asker yuzleri      Microsoft Rocketbox Avatar Library, yalniz bas ve bas dokusu, MIT: Gardener_Male_01, Delivery_Male_01, Business_Male_04,
+                     Medical_Male_03, Sports_Male_01, Male_Adult_11 / 12 / 13, Wood_Male_01, Security_Male_01, Military_Male_03 / 04 / 05, Police_Male_06
+                     https://github.com/microsoft/Microsoft-Rocketbox  (oyun/karakter/yuz_01..14; ten, sakal, yara ve gozenek yeniden islendi; yuz_m1..m3 asker_1 maskesinden)
+  Kule, siluet, sokak penceresi, duvar parcalari, neon, tirabzan ve kir_akma dokulari   bu proje icin betikle uretildi (blender/mob/bina_dis.py, sokak_ek.py)
   Yeni konusmalar    Piper TTS Ingilizce: ljspeech (kamu mali), john, norman, bryce, joe (0.5 surumundeki ayni sesler)
 
 Surum 0.10 eklemeleri
@@ -129,6 +133,19 @@ Surum 0.14 eklemeleri
     sarjor ve surgu sesleri ayni kitapligin 1911, Bersa, Mossberg, PPSh, SKS, Ruger 10/22, Charles Daly, Winchester 12 ve S&W 642 kayitlarindan
   Igne, lamba ve kapi sesleri (oyun/ses/igne, lamba, kapi)   100-cc0-sfx, 75-cc0-breaking-falling-hit-sfx ve breathing-tired (hepsi CC0, yukarida adi gecti);
     igne tislamasi, elektrik cizirtisi, ampul ve celik gumburtusu bu oyun icin sentezlendi (kaynak/ses14b.py)
+
+Surum 0.15 eklemeleri
+  Kadin asker insan sesleri (oyun/ses/insan/*_k*.wav)   gercek kayitlardan kesildi, perdesi ve duzeyi degistirildi, suzuldu (kaynak/ses15.py); lisanslar 26.12.2026'da kaynak sayfalarindan dogrulandi
+    CC0 1.0, https://freesound.org/s/<no>/ : 577968 birdOfTheNorth, 507730 Keskaowl, 218908 martian, 482814 craigsmith, 572452 Vanalosswen, 472294 ZeritFreeman,
+      826716 826718 826719 Soundjougi, 850699 IENBA, 241591 pushkin (ses: Annalisa Loeffler), 261419 Archeos
+    CC0 1.0, https://opengameart.org/content/... : female-hurt-grunts-groans, female-scream-1, female-exasperated-yell (AuraVoice / Nocturnal_Vanguard),
+      female-high-pitched-scream-sfx (WuxiaScrub), female-rpg-voice-starter-pack (Cici Fyre / cicifyre)
+    CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), kesilip islendi:
+      "Female Warrior Grunts", SkyRae   https://opengameart.org/content/female-warrior-grunts   (hafif_k9, agir_k5)
+      "Death/Dying (Female Fighter/Warrior)", JeanMyna_VA   https://opengameart.org/content/deathdying-female-fighterwarrior-voice-over-vocal-sound-for-character   (inilti_k1)
+      "Female RPG Character Voice Pack" (gah), RiddlesYouThis   https://opengameart.org/content/female-rpg-character-voice-pack   (agir_k7)
+  Kadin asker konusmalari (oyun/ses/telsiz/*_k*.wav)   Piper TTS Ingilizce: en_US kristin, en_GB cori (LibriVox kayitlari, kamu mali; model kartlarindan dogrulandi) (kaynak/telsiz_k.py)
+    https://huggingface.co/rhasspy/piper-voices
 
 Lisans metinleri bu dosyanin yaninda: godot.txt (Godot, Jolt ve ucuncu taraf bilesenler), godot-cpp-MIT.txt, rocketbox-MIT.txt, barlow-OFL.txt
 CC BY 4.0 metni: https://creativecommons.org/licenses/by/4.0/legalcode

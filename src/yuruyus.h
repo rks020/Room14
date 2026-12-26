@@ -7,7 +7,7 @@ struct Yuruyus{
   // girdiler
   Vector3 hiz; float comel=0,diz=0,hazir=0; float donV=0; const char *zorla=nullptr; // model uzayinda hiz (+z ileri, +x sol); comelme, diz cokme, savas durusu
   // ciktilar
-  float faz=0,yur=0,adimSes=0,egilme=0; bool bastiR=false,bastiL=false; Vector3 kalca;
+  float faz=0,yur=0,adimSes=0,egilme=0; bool bastiR=false,bastiL=false; Vector3 kalca; float boy=1; /* kemik uzunlugu carpani: kalca yuksekligi buna uyar */
   void hazirla(Skeleton3D *s); void adim(float dt,const Transform3D &dunya);
   void tekil(const char *k,float K,float w,const Transform3D &W); void ustTekil(const char *k,float K,float w); // bacaklara dokunmaz
   Vector3 kok(const char *k,float K) const; // tum vucut klibi (atis) ve kalcanin yatay yolu

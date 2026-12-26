@@ -31,7 +31,7 @@ void Dusman::haberAdim(float dt){ habT-=dt; if(!goruyor||habT>0||oyuncu->oldu) r
   ilkSoz=false; habT=Denge::d.haberAra*rasgele(.8f,1.2f); Vector3 o=oyuncu->get_global_position(); for(auto z:hepsi) if(gerek(z)) haberler.push_back({z->get_instance_id(),Denge::d.haberGecikme*rasgele(.8f,1.35f),o}); }
 
 // --- telsiz. Eldeki kayitlar: ara0 "No visual", ara1 "Where did he go?", ara2 "Sweep the area", gordu1 "I see him"
-bool Dusman::soyle(Dusman *z,const char *ad,float bekle,bool zorla){ if(konusT>0&&!zorla) return false; konusT=bekle; sozT=0; Vector3 p=z->get_global_position(); Efekt::i->cal(std::string("telsiz/")+ad,p,3,rasgele(.96f,1.04f),9);
+bool Dusman::soyle(Dusman *z,const char *ad,float bekle,bool zorla){ if(konusT>0&&!zorla) return false; konusT=bekle; sozT=0; Vector3 p=z->get_global_position(); Efekt::i->cal(std::string("telsiz/")+ad,p,3,rasgele(.96f,1.04f),9); z->yuz.konus(Efekt::i->calinan);
   if(std::string_view(ad)=="ara1"){ Dusman *y=nullptr; float en=18; for(auto k:hepsi) if(k!=z&&k->savasan()&&k->uyanik&&!k->cesit){ float m=k->get_global_position().distance_to(p); if(m<en){ en=m; y=k; } } if(y) sozler.push_back({y->get_instance_id(),1.24f+rasgele(.25f,.6f),"ara0",true}); } return true; }
 
 // --- takim

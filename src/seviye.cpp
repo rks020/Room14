@@ -40,7 +40,7 @@ Ref<Material> Seviye::gor(const std::string &ad,int tur,const char *model){
 void Seviye::kutu(const char *m,Vector3 a,Vector3 b){
   auto yi=y.find(m); if(yi==y.end()){ UtilityFunctions::printerr("MALZEME YOK ",m); return; } Yapi &k=yi->second; if(!k.dolu){ k.dolu=true; k.st.instantiate(); k.st->begin(Mesh::PRIMITIVE_TRIANGLES); k.st->set_custom_format(0,SurfaceTool::CUSTOM_RG_FLOAT); k.st->set_material(gor(m,1)); k.govde=memnew(StaticBody3D); k.govde->set_collision_layer(K_DUNYA); k.govde->set_collision_mask(0); k.govde->set_meta("yuzey",k.yuzey); kok->add_child(k.govde); }
   a=T(a); b=T(b); Vector3 c=(a+b)*.5f,h=((b-a)*.5f).abs();
-  yuzler(k.st,c,h,k.olcek);
+  yuzler(k.st,c,h,k.olcek); if(kayitAcik) kutuKay.push_back({AABB(kok->get_position()+c-h,h*2),m});
   if(k.carp){ static const bool ince=OS::get_singleton()->get_cmdline_user_args().has("--incezemin"); if(!ince&&Math::abs(a.y>b.y?a.y:b.y)<.03f&&h.y<.1f&&h.x>.3f&&h.z>.3f){ const float ek=.5f; c.y-=ek; h.y+=ek; } /* zemin levhasi 10 cm: icine itilen govde alttan cikiyordu. Carpismasi asagi dogru 1 m kalinlasir, gorunusu ayni */ Ref<BoxShape3D> bs; bs.instantiate(); bs->set_size(h*2); CollisionShape3D *cs=memnew(CollisionShape3D); cs->set_shape(bs); cs->set_position(c); k.govde->add_child(cs); } }
 void Seviye::duvarX(const char *m,float x0,float x1,float z,float kal,float h){ kutu(m,{x0,0,z-kal/2},{x1,h,z+kal/2}); kutu("supurgelik",{x0,0,z-kal/2-.012f},{x1,.1f,z+kal/2+.012f}); }
 void Seviye::duvarZ(const char *m,float z0,float z1,float x,float kal,float h){ kutu(m,{x-kal/2,0,z0},{x+kal/2,h,z1}); kutu("supurgelik",{x-kal/2-.012f,0,z0},{x+kal/2+.012f,.1f,z1}); }
@@ -82,7 +82,7 @@ void Seviye::bitir(){ for(auto &it:y){ Yapi &k=it.second; if(!k.dolu) continue; 
 void Seviye::malzemeler(){
   malzeme("hali","Carpet016",1.6f,Color(.42f,.45f,.50f),1,0,"hali"); malzeme("tavan","OfficeCeiling001",2.4f,Color(.72f,.74f,.75f),1,0,"beton"); malzeme("mermer","Marble012",2.4f,Color(.55f,.55f,.56f),.45f,0,"beton"); malzeme("koyumermer","Marble016",2.f,Color(.55f,.56f,.58f),.4f,0,"beton");
   malzeme("siva","PaintedPlaster017",2.2f,Color(.60f,.62f,.62f),1,0,"beton"); malzeme("beton","Concrete034",2.4f,Color(.50f,.50f,.50f),1,0,"beton"); malzeme("celik","Metal032",1.2f,Color(.78f,.80f,.83f),.6f,.55f,"metal"); malzeme("ahsap","Wood066",1.4f,Color(.80f,.62f,.48f),.7f,0,"ahsap");
-  malzeme("kumas","Carpet012",.7f,Color(1.25f,1.12f,.95f),1,0,"kumas"); malzeme("supurgelik","+Plastic010",1,Color(.035f,.037f,.04f),.55f,0,"beton",false); malzeme("cerceve","+Plastic010",1,Color(.045f,.047f,.05f),.45f,.5f,"metal"); malzeme("sonuk",nullptr,1,Color(.35f,.36f,.37f),.4f,0,"cam",false);
+  malzeme("kumas","Carpet012",.7f,Color(1.25f,1.12f,.95f),1,0,"kumas"); malzeme("supurgelik","+Plastic010",1,Color(.035f,.037f,.04f),.55f,0,"beton",false); malzeme("krom_","Metal032",1.2f,Color(.62f,.63f,.65f),.5f,.7f,"metal",false); malzeme("cerceve","+Plastic010",1,Color(.045f,.047f,.05f),.45f,.5f,"metal"); malzeme("sonuk",nullptr,1,Color(.35f,.36f,.37f),.4f,0,"cam",false);
   malzeme("isik",nullptr,1,Color(1,1,1),.5f,0,"cam",false); { auto m=y["isik"].mat; m->set_feature(BaseMaterial3D::FEATURE_EMISSION,true); m->set_emission(Color(.86f,.94f,1)); m->set_emission_energy_multiplier(3.2f); }
   malzeme("kirmizi",nullptr,1,Color(.4f,.02f,.01f),.4f,0,"cam",false); { auto m=y["kirmizi"].mat; m->set_feature(BaseMaterial3D::FEATURE_EMISSION,true); m->set_emission(Color(1,.05f,.02f)); m->set_emission_energy_multiplier(4); }
   malzeme("cam",nullptr,1,Color(.50f,.66f,.70f,.20f),.03f,.1f,"cam"); y["cam"].mat->set_transparency(BaseMaterial3D::TRANSPARENCY_ALPHA); 
@@ -119,7 +119,7 @@ void Seviye::lobi(bool yeni){
   panel({-2.4f,H-.01f,-2.2f},true,3.2f,true); panel({2.4f,H-.01f,-2.2f},true,3.2f,false); panel({0,H-.01f,-6.2f},true,3.0f,true,true); panel({-3.8f,H-.01f,-6.2f},true,0,false);
   esya("sofa_02",{-4.7f,0,-2.4f},90,1,true,"kumas"); esya("modern_coffee_table_01",{-3.2f,0,-2.4f},90,1,true,"ahsap"); esya("potted_plant_01",{-4.9f,0,-7.3f}); esya("potted_plant_01",{4.9f,0,-.7f},70);
   { auto K=[&](const char *a,float x,float yy,float z,float ac){ return koy(a,x,yy,z,ac); }; (void)K;
-    K("vazo4",1.9f,1.13f,-6.42f,0); K("bust",4.3f,1.13f,-6.42f,0); K("telefon",2.7f,1.13f,-6.45f,0); if(auto g=K("monitor",3.35f,1.13f,-6.45f,180)) Kirik::ekranTak(g,y["ekran"].mat); K("kitap0",2.3f,1.13f,-6.5f,90); K("vazo1",-3.2f,.42f,-2.4f,0); K("kupa",-3.05f,.42f,-1.95f,40); K("sise0",-3.4f,.42f,-2.85f,0); K("sebil",5.2f,0,-3.0f,-90); K("vazo2",-1.8f,0,-7.65f,0); K("vazo2",1.8f,0,-7.65f,30);
+    K("vazo4",1.9f,1.13f,-6.42f,0); K("bust",4.3f,1.13f,-6.42f,0); K("telefon",2.7f,1.13f,-6.45f,0); if(auto g=K("monitor",3.35f,1.13f,-6.45f,180)) Kirik::ekranTak(g,y["ekran"].mat); K("kitap0",2.3f,1.13f,-6.5f,90); K("vazo1",-3.2f,.388f,-2.4f,0); K("kupa",-3.05f,.396f,-2.2f,40); K("sise0",-3.4f,.388f,-2.65f,0); K("sebil",5.2f,0,-3.0f,-90); K("vazo2",-1.8f,0,-7.65f,0); K("vazo2",1.8f,0,-7.65f,30);
     if(!yeni) K("duvarsaati",0,2.62f,-7.86f,0); K("cop",-5.1f,0,-5.4f,20);  }
   dogusKoy(3.f,-7.2f); dogusKoy(-3.4f,-5.4f,.3f); dogusKoy(.4f,-6.8f); dogusKoy(-4.3f,-6.6f,.3f); dogusKoy(4.6f,-3.4f,-.8f); 
   /* dekor7 */ mob("totem",{-5.2f,0.0f,-4.3f},90); mob("bank",{5.05f,0.0f,-4.8f},-90); mob("tablo2",{-5.38f,0.0f,-2.4f},90,1,false); }
