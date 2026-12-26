@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://u4tamv1hrt0r"
-path.bptc="res://.godot/imported/ceset.png-d1976e382955ff244fa2d88f3d753eb4.bptc.ctex"
-path.astc="res://.godot/imported/ceset.png-d1976e382955ff244fa2d88f3d753eb4.astc.ctex"
+path.s3tc="res://.godot/imported/ceset.png-d1976e382955ff244fa2d88f3d753eb4.s3tc.ctex"
+path.etc2="res://.godot/imported/ceset.png-d1976e382955ff244fa2d88f3d753eb4.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/ceset.png"
-dest_files=["res://.godot/imported/ceset.png-d1976e382955ff244fa2d88f3d753eb4.bptc.ctex", "res://.godot/imported/ceset.png-d1976e382955ff244fa2d88f3d753eb4.astc.ctex"]
+dest_files=["res://.godot/imported/ceset.png-d1976e382955ff244fa2d88f3d753eb4.s3tc.ctex", "res://.godot/imported/ceset.png-d1976e382955ff244fa2d88f3d753eb4.etc2.ctex"]
 
 [params]
 

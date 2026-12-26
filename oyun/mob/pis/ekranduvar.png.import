@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdh4kkow36fib"
-path.bptc="res://.godot/imported/ekranduvar.png-6d584913607e33503a55bcf1ff9af115.bptc.ctex"
-path.astc="res://.godot/imported/ekranduvar.png-6d584913607e33503a55bcf1ff9af115.astc.ctex"
+path.s3tc="res://.godot/imported/ekranduvar.png-6d584913607e33503a55bcf1ff9af115.s3tc.ctex"
+path.etc2="res://.godot/imported/ekranduvar.png-6d584913607e33503a55bcf1ff9af115.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/ekranduvar.png"
-dest_files=["res://.godot/imported/ekranduvar.png-6d584913607e33503a55bcf1ff9af115.bptc.ctex", "res://.godot/imported/ekranduvar.png-6d584913607e33503a55bcf1ff9af115.astc.ctex"]
+dest_files=["res://.godot/imported/ekranduvar.png-6d584913607e33503a55bcf1ff9af115.s3tc.ctex", "res://.godot/imported/ekranduvar.png-6d584913607e33503a55bcf1ff9af115.etc2.ctex"]
 
 [params]
 

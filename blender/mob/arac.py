@@ -28,7 +28,7 @@ def pisir(O,ad): # ikinci UV + maske dokusu: R=ortam kapanmasi, G=disbukey kenar
     for i,m in enumerate(es): me.materials[i]=m
     me.uv_layers.active=me.uv_layers[0]; me.uv_layers[0].active_render=True; bpy.data.images.remove(im); bpy.data.materials.remove(t); return O
 class Mob:
-    def __init__(s,ad,tohum=0): s.ad=ad; s.p={}; s.kol=[]; random.seed(ad if not tohum else tohum); MODEL[ad]=s; s.M=Matrix.Identity(4); s.o=255; s.no=0; s.tip=''
+    def __init__(s,ad,tohum=0): s.ad=ad; s.p={}; s.kol=[]; random.seed(ad if not tohum else tohum); MODEL[ad]=s; s.M=Matrix.Identity(4); s.o=255; s.no=0; s.tip=''; s.ek=[]
     def _bm(s,m):
         if m not in s.p: s.p[m]=bmesh.new(); s.p[m].loops.layers.uv.new('UV'); s.p[m].loops.layers.color.new('Renk')
         return s.p[m]
@@ -37,6 +37,9 @@ class Mob:
             e=[x for x in bm.edges if len(x.link_faces)==2 and x.calc_face_angle(0)>.6]
             if e: bmesh.ops.bevel(bm,geom=e,offset=pah,segments=seg,profile=.6,affect='EDGES',clamp_overlap=True)
         if M is not None: bm.transform(M)
+        for kt,ad_ in((bm.loops.layers.uv,'UV'),(bm.loops.layers.color,'Renk')): # yazi agindan gelen fazla katman maskeyi ve koseyi kaydirir
+            for q in [k for k in kt.keys() if k!=ad_]: kt.remove(kt[q])
+        for kt in (bm.loops.layers.float_color,bm.verts.layers.float_color,bm.verts.layers.color): [kt.remove(kt[q]) for q in list(kt.keys())]
         bm.normal_update(); u=bm.loops.layers.uv.get('UV') or bm.loops.layers.uv.new('UV'); c=bm.loops.layers.color.get('Renk') or bm.loops.layers.color.new('Renk'); o=OL.get(m,1)
         for f in bm.faces:
             f.smooth=True if yumusak is None else yumusak; n=f.normal; a=max(range(3),key=lambda i:abs(n[i]))
@@ -49,7 +52,7 @@ class Mob:
         a,b=Vector(a),Vector(b); bm=bmesh.new(); bmesh.ops.create_cube(bm,size=1); d=b-a; bm.transform(Matrix.Diagonal((abs(d.x),abs(d.y),abs(d.z),1)))
         R=Matrix.Translation((a+b)/2)@(Euler([math.radians(q) for q in don]).to_matrix().to_4x4() if don else Matrix.Identity(4)); s.ekle(m,bm,min(pah,min(abs(d.x),abs(d.y),abs(d.z))*.3),seg,renk=renk,M=R)
     def C(s,m,p,r,h,eks='z',r2=None,n=24,pah=0,renk=None,kapak=True): # silindir: taban merkezi p, eksen boyunca h
-        bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=kapak,segments=n,radius1=r,radius2=r if r2 is None else r2,depth=h); bm.transform(Matrix.Translation((0,0,h/2)))
+        bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=kapak,segments=n,radius1=r,radius2=r if r2 is None else r2,depth=h); h<0 and bmesh.ops.reverse_faces(bm,faces=bm.faces); bm.transform(Matrix.Translation((0,0,h/2)))
         R=dict(z=Matrix.Identity(4),x=Matrix.Rotation(math.pi/2,4,'Y'),y=Matrix.Rotation(-math.pi/2,4,'X'))[eks]
         if pah: 
             e=[x for x in bm.edges if len(x.link_faces)==2 and x.calc_face_angle(0)>1]; bmesh.ops.bevel(bm,geom=e,offset=pah,segments=2,profile=.6,affect='EDGES',clamp_overlap=True)
@@ -93,8 +96,8 @@ class Mob:
         o=bpy.data.objects.new('y',c); bpy.context.collection.objects.link(o); bpy.context.view_layer.update(); me=o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); bm=bmesh.new(); bm.from_mesh(me); bpy.data.objects.remove(o); s.ekle(m,bm,renk=renk,yumusak=False,M=Matrix.Translation(Vector(p))@Euler([math.radians(q) for q in don]).to_matrix().to_4x4())
     def P(s,a,b): # carpisma kutusu
         q=[s.M@Vector((x,y,z)) for x in(a[0],b[0]) for y in(a[1],b[1]) for z in(a[2],b[2])] if s.o!=255 else [s.M@Vector(a),s.M@Vector(b)]; s.kol.append((Vector([min(v[i] for v in q) for i in range(3)]),Vector([max(v[i] for v in q) for i in range(3)]),s.o,s.tip) if s.o!=255 else (q[0],q[1],255,''))
-    def bitir(s):
-        os_=[]; bm0=bpy.data.meshes.new(s.ad); O=bpy.data.objects.new(s.ad,bm0); bpy.context.collection.objects.link(O); T=bmesh.new(); T.loops.layers.uv.new('UV'); T.loops.layers.color.new('Renk')
+    def bitir(s): # oyun 'kol' ile baslayan agi carpisma sayar: govde adi oyle baslamamali
+        os_=[]; bm0=bpy.data.meshes.new(s.ad); O=bpy.data.objects.new(s.ad if not s.ad.startswith(('kol','teker')) else 'karton'+s.ad[4:],bm0); bpy.context.collection.objects.link(O); T=bmesh.new(); T.loops.layers.uv.new('UV'); T.loops.layers.color.new('Renk')
         for i,(m,b) in enumerate(s.p.items()):
             mt=bpy.data.materials.get(m) or bpy.data.materials.new(m); bm0.materials.append(mt)
             for f in b.faces: f.material_index=i
@@ -105,9 +108,10 @@ class Mob:
         if os.environ.get('PISIR'): O=os_[0]=pisir(O,s.ad); bm0=O.data
         for i,(a,b,o_,t_) in enumerate(s.kol):
             me=bpy.data.meshes.new('k'); bm=bmesh.new(); bmesh.ops.create_cube(bm,size=1); d=b-a; bm.transform(Matrix.Translation((a+b)/2)@Matrix.Diagonal((max(.02,abs(d.x)),max(.02,abs(d.y)),max(.02,abs(d.z)),1))); bm.to_mesh(me); bm.free(); k=bpy.data.objects.new(f'kol{i}'+(f'_o{o_}_{t_}' if o_!=255 else ''),me); bpy.context.collection.objects.link(k); os_.append(k)
+        os_+=s.ek # ayri dugum olarak cikan parcalar (isik gibi)
         bpy.ops.object.select_all(action='DESELECT')
         for o in os_: o.select_set(True)
-        bpy.context.view_layer.objects.active=O; bpy.ops.export_scene.gltf(filepath=f'{KOK}/oyun/mob/{s.ad}.glb',use_selection=True,export_apply=True,export_yup=True,export_materials='EXPORT',export_animations=False,export_vertex_color='ACTIVE',export_all_vertex_colors=True)
+        bpy.context.view_layer.objects.active=O; bpy.ops.export_scene.gltf(filepath=f'{KOK}/oyun/mob/{s.ad}.glb',use_selection=True,export_apply=True,export_yup=True,export_materials='EXPORT',export_animations=False,export_vertex_color='NAME',export_vertex_color_name='Renk',export_all_vertex_colors=False)
         for o in os_[1:]: bpy.data.objects.remove(o)
         v=[x.co for x in bm0.vertices]; return O,len(bm0.polygons),[round(max(c[i] for c in v)-min(c[i] for c in v),2) for i in range(3)]
 

@@ -13,7 +13,8 @@ class Oyuncu;
 // dusmanin elindeki silahlar; sira oyuncunun silah yuvalariyla ayni (0 pompali,1 karabina,2 -,3 magnum,4 hafif makineli,5 ak,6 keskin nisanci)
 struct DSilah{ const char *glb,*ses,*dolum; int tip; float ny,nz,ara,h0,h1,sapma; int kap,seri,sacma; float alev,ileri; Vector3 sol; };
 extern DSilah DSIL[7]; // sayilar denge.cfg dosyasindan okunur
-struct YerSilah{ uint64_t id; int sil,mermi; };
+struct YerSilah{ uint64_t id; int sil,mermi; bool kalici=false; /* kata konan silah: dusenler cogalinca silinmez */ };
+void yerSilahKoy(Node *ata,int sil,Vector3 p,int mermi); // oyuncunun alacagi silahi yere koyar
 struct Darbe{ Vector3 x,v; void adim(float dt,float k,float c){ int n=std::max(1,(int)std::ceil(dt/.004f)); float h=dt/n; for(int i=0;i<n;i++){ v+=(-x*k-v*c)*h; x+=v*h; } } }; // vurulan yerin yayli tepkisi: sert cikar, yumusak doner
 class IskeletPoz : public SkeletonModifier3D{ GDCLASS(IskeletPoz,SkeletonModifier3D)
 protected: static void _bind_methods(){}

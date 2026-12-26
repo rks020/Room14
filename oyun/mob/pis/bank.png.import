@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://opl6f563cewa"
-path.bptc="res://.godot/imported/bank.png-062f98c008e30be2be5727d03bc5181f.bptc.ctex"
-path.astc="res://.godot/imported/bank.png-062f98c008e30be2be5727d03bc5181f.astc.ctex"
+path.s3tc="res://.godot/imported/bank.png-062f98c008e30be2be5727d03bc5181f.s3tc.ctex"
+path.etc2="res://.godot/imported/bank.png-062f98c008e30be2be5727d03bc5181f.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/bank.png"
-dest_files=["res://.godot/imported/bank.png-062f98c008e30be2be5727d03bc5181f.bptc.ctex", "res://.godot/imported/bank.png-062f98c008e30be2be5727d03bc5181f.astc.ctex"]
+dest_files=["res://.godot/imported/bank.png-062f98c008e30be2be5727d03bc5181f.s3tc.ctex", "res://.godot/imported/bank.png-062f98c008e30be2be5727d03bc5181f.etc2.ctex"]
 
 [params]
 

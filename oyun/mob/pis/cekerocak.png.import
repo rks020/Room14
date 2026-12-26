@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqsuhuvixfkov"
-path.bptc="res://.godot/imported/cekerocak.png-2dad3e330e5ec449fb0ceb68c48bfba5.bptc.ctex"
-path.astc="res://.godot/imported/cekerocak.png-2dad3e330e5ec449fb0ceb68c48bfba5.astc.ctex"
+path.s3tc="res://.godot/imported/cekerocak.png-2dad3e330e5ec449fb0ceb68c48bfba5.s3tc.ctex"
+path.etc2="res://.godot/imported/cekerocak.png-2dad3e330e5ec449fb0ceb68c48bfba5.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/cekerocak.png"
-dest_files=["res://.godot/imported/cekerocak.png-2dad3e330e5ec449fb0ceb68c48bfba5.bptc.ctex", "res://.godot/imported/cekerocak.png-2dad3e330e5ec449fb0ceb68c48bfba5.astc.ctex"]
+dest_files=["res://.godot/imported/cekerocak.png-2dad3e330e5ec449fb0ceb68c48bfba5.s3tc.ctex", "res://.godot/imported/cekerocak.png-2dad3e330e5ec449fb0ceb68c48bfba5.etc2.ctex"]
 
 [params]
 

@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3ubgiycx17qt"
-path.bptc="res://.godot/imported/serum.png-b302773d7989563921d4b3d7cc52722c.bptc.ctex"
-path.astc="res://.godot/imported/serum.png-b302773d7989563921d4b3d7cc52722c.astc.ctex"
+path.s3tc="res://.godot/imported/serum.png-b302773d7989563921d4b3d7cc52722c.s3tc.ctex"
+path.etc2="res://.godot/imported/serum.png-b302773d7989563921d4b3d7cc52722c.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/serum.png"
-dest_files=["res://.godot/imported/serum.png-b302773d7989563921d4b3d7cc52722c.bptc.ctex", "res://.godot/imported/serum.png-b302773d7989563921d4b3d7cc52722c.astc.ctex"]
+dest_files=["res://.godot/imported/serum.png-b302773d7989563921d4b3d7cc52722c.s3tc.ctex", "res://.godot/imported/serum.png-b302773d7989563921d4b3d7cc52722c.etc2.ctex"]
 
 [params]
 

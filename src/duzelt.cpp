@@ -85,6 +85,7 @@ void Oyun::duzeltTest(float ham){
     bitir(); return; }
   if(dz=="asker"){ askerTest(ham); return; }
   if(dz=="kapi"||dz=="kapiyer"){ kapiTest(ham); return; }
+  if(dz=="lamba"||dz=="nisan"||dz=="igne"||dz=="silahlar"||dz=="kapikir"){ yeniTest(ham); return; }
   if(dz=="bomba"){ bombaTest(ham); return; }
   if(dz=="sisfps"){ sisOlcum(ham); return; }
   if(dz=="esya"){ esyaTest(ham); return; }
@@ -115,6 +116,6 @@ void Oyun::duzeltTest(float ham){
   if(dz=="odak"){ // gecis sirasinda pencere odagi kaybolursa (pencereli)
     if(a==0){ if(t<.5f) return; Sefer::kat=2; Sefer::mod=Sefer::OYUN; yenidenYukle(true); a=1; t=0; return; } if(a==1){ if(!basladi||!navHazir||t<1.5f) return; if(mn->acik) mn->kapat(); katGec(); Input::get_singleton()->set_mouse_mode(Input::MOUSE_MODE_VISIBLE); a=2; t=0; w_=Time::get_singleton()->get_ticks_msec(); return; } if(kat==3){ sonuc("odak gidince gecis surer",true,kat); bitir(); } else if(Time::get_singleton()->get_ticks_msec()-w_>6000){ sonuc("odak gidince gecis surer",false,mn->acik); bitir(); } return; }
   if(dz=="devamtik"){ // duraklatma menusunde fareyle devam: tiklama ates etmez, sonraki tik eder (pencereli)
-    static int n=0; auto fare=[&](bool b){ Vector2 p=mn->yer(0)*Vector2(get_window()->get_size()).y/get_viewport()->get_visible_rect().size.y; Ref<InputEventMouseMotion> h; h.instantiate(); h->set_position(p); I_->parse_input_event(h); Ref<InputEventMouseButton> e; e.instantiate(); e->set_position(p); e->set_button_index(MOUSE_BUTTON_LEFT); e->set_pressed(b); I_->parse_input_event(e); }; int y=fark(); if(a>=3) n+=y;
+    static int n=0; auto fare=[&](bool b){ Vector2 p=mn->yer(0)*Vector2(get_window()->get_size()).y/get_viewport()->get_visible_rect().size.y; Ref<InputEventMouseMotion> h; h.instantiate(); h->set_position(p); I_->parse_input_event(h); Ref<InputEventMouseButton> e; e.instantiate(); e->set_position(p); e->set_button_index(MOUSE_BUTTON_LEFT); e->set_pressed(b); I_->parse_input_event(e); }; int y=oy?fark():0; if(a>=3) n+=y; /* menude oyuncu henuz yok */
     if(a==0){ if(t<.5f) return; Sefer::kat=2; Sefer::mod=Sefer::OYUN; yenidenYukle(true); a=1; t=0; return; } if(a==1){ if(!basladi||t<2) return; mn->ac(Menu::DURAK); I_->set_mouse_mode(Input::MOUSE_MODE_VISIBLE); a=2; t=0; return; } if(a==2&&t>.5f){ n=0; fare(true); a=3; t=0; } else if(a==3&&t>.5f){ sonuc("devam tiklamasi ates etmez",!mn->acik&&n==0,n); fare(false); a=4; t=0; } else if(a==4&&t>.3f){ n=0; fare(true); fare(false); a=5; t=0; } else if(a==5&&t>.4f){ sonuc("sonraki tik ates eder",n==1,n); bitir(); } return; }
   UtilityFunctions::print("DZ bilinmeyen ",dz); bitir(); }

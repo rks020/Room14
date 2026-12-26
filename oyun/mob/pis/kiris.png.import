@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brgrw8uxm5brv"
-path.bptc="res://.godot/imported/kiris.png-577e48f35baca072bc56357034350f6f.bptc.ctex"
-path.astc="res://.godot/imported/kiris.png-577e48f35baca072bc56357034350f6f.astc.ctex"
+path.s3tc="res://.godot/imported/kiris.png-577e48f35baca072bc56357034350f6f.s3tc.ctex"
+path.etc2="res://.godot/imported/kiris.png-577e48f35baca072bc56357034350f6f.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/kiris.png"
-dest_files=["res://.godot/imported/kiris.png-577e48f35baca072bc56357034350f6f.bptc.ctex", "res://.godot/imported/kiris.png-577e48f35baca072bc56357034350f6f.astc.ctex"]
+dest_files=["res://.godot/imported/kiris.png-577e48f35baca072bc56357034350f6f.s3tc.ctex", "res://.godot/imported/kiris.png-577e48f35baca072bc56357034350f6f.etc2.ctex"]
 
 [params]
 

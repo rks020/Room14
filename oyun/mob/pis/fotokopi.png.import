@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6fq7rdern07u"
-path.bptc="res://.godot/imported/fotokopi.png-80b7c04dee32b49ad8a13f8d7b14b96e.bptc.ctex"
-path.astc="res://.godot/imported/fotokopi.png-80b7c04dee32b49ad8a13f8d7b14b96e.astc.ctex"
+path.s3tc="res://.godot/imported/fotokopi.png-80b7c04dee32b49ad8a13f8d7b14b96e.s3tc.ctex"
+path.etc2="res://.godot/imported/fotokopi.png-80b7c04dee32b49ad8a13f8d7b14b96e.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/fotokopi.png"
-dest_files=["res://.godot/imported/fotokopi.png-80b7c04dee32b49ad8a13f8d7b14b96e.bptc.ctex", "res://.godot/imported/fotokopi.png-80b7c04dee32b49ad8a13f8d7b14b96e.astc.ctex"]
+dest_files=["res://.godot/imported/fotokopi.png-80b7c04dee32b49ad8a13f8d7b14b96e.s3tc.ctex", "res://.godot/imported/fotokopi.png-80b7c04dee32b49ad8a13f8d7b14b96e.etc2.ctex"]
 
 [params]
 

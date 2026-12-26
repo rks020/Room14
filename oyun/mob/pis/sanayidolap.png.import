@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbywfv2ih57rl"
-path.bptc="res://.godot/imported/sanayidolap.png-eb019198515b8d3e99a907fbd8999f8b.bptc.ctex"
-path.astc="res://.godot/imported/sanayidolap.png-eb019198515b8d3e99a907fbd8999f8b.astc.ctex"
+path.s3tc="res://.godot/imported/sanayidolap.png-eb019198515b8d3e99a907fbd8999f8b.s3tc.ctex"
+path.etc2="res://.godot/imported/sanayidolap.png-eb019198515b8d3e99a907fbd8999f8b.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/sanayidolap.png"
-dest_files=["res://.godot/imported/sanayidolap.png-eb019198515b8d3e99a907fbd8999f8b.bptc.ctex", "res://.godot/imported/sanayidolap.png-eb019198515b8d3e99a907fbd8999f8b.astc.ctex"]
+dest_files=["res://.godot/imported/sanayidolap.png-eb019198515b8d3e99a907fbd8999f8b.s3tc.ctex", "res://.godot/imported/sanayidolap.png-eb019198515b8d3e99a907fbd8999f8b.etc2.ctex"]
 
 [params]
 

@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://lcio4556fxwg"
-path.bptc="res://.godot/imported/hastayatak.png-2dc6fdf90725ddc3d6ee81d0e2a1dd7c.bptc.ctex"
-path.astc="res://.godot/imported/hastayatak.png-2dc6fdf90725ddc3d6ee81d0e2a1dd7c.astc.ctex"
+path.s3tc="res://.godot/imported/hastayatak.png-2dc6fdf90725ddc3d6ee81d0e2a1dd7c.s3tc.ctex"
+path.etc2="res://.godot/imported/hastayatak.png-2dc6fdf90725ddc3d6ee81d0e2a1dd7c.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/hastayatak.png"
-dest_files=["res://.godot/imported/hastayatak.png-2dc6fdf90725ddc3d6ee81d0e2a1dd7c.bptc.ctex", "res://.godot/imported/hastayatak.png-2dc6fdf90725ddc3d6ee81d0e2a1dd7c.astc.ctex"]
+dest_files=["res://.godot/imported/hastayatak.png-2dc6fdf90725ddc3d6ee81d0e2a1dd7c.s3tc.ctex", "res://.godot/imported/hastayatak.png-2dc6fdf90725ddc3d6ee81d0e2a1dd7c.etc2.ctex"]
 
 [params]
 

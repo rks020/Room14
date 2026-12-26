@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh1i15ve5h1qs"
-path.bptc="res://.godot/imported/konsol.png-611aa5c15f7321bbb6352207cba0f657.bptc.ctex"
-path.astc="res://.godot/imported/konsol.png-611aa5c15f7321bbb6352207cba0f657.astc.ctex"
+path.s3tc="res://.godot/imported/konsol.png-611aa5c15f7321bbb6352207cba0f657.s3tc.ctex"
+path.etc2="res://.godot/imported/konsol.png-611aa5c15f7321bbb6352207cba0f657.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/konsol.png"
-dest_files=["res://.godot/imported/konsol.png-611aa5c15f7321bbb6352207cba0f657.bptc.ctex", "res://.godot/imported/konsol.png-611aa5c15f7321bbb6352207cba0f657.astc.ctex"]
+dest_files=["res://.godot/imported/konsol.png-611aa5c15f7321bbb6352207cba0f657.s3tc.ctex", "res://.godot/imported/konsol.png-611aa5c15f7321bbb6352207cba0f657.etc2.ctex"]
 
 [params]
 

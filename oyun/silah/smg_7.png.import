@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://do8w0dly67dbh"
-path.bptc="res://.godot/imported/smg_7.png-7b3ebab599971e04c63f46daab3dbedb.bptc.ctex"
-path.astc="res://.godot/imported/smg_7.png-7b3ebab599971e04c63f46daab3dbedb.astc.ctex"
+path.s3tc="res://.godot/imported/smg_7.png-7b3ebab599971e04c63f46daab3dbedb.s3tc.ctex"
+path.etc2="res://.godot/imported/smg_7.png-7b3ebab599971e04c63f46daab3dbedb.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -16,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://silah/smg_7.png"
-dest_files=["res://.godot/imported/smg_7.png-7b3ebab599971e04c63f46daab3dbedb.bptc.ctex", "res://.godot/imported/smg_7.png-7b3ebab599971e04c63f46daab3dbedb.astc.ctex"]
+dest_files=["res://.godot/imported/smg_7.png-7b3ebab599971e04c63f46daab3dbedb.s3tc.ctex", "res://.godot/imported/smg_7.png-7b3ebab599971e04c63f46daab3dbedb.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

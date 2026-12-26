@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://qvguck47t7v5"
-path.bptc="res://.godot/imported/silahdolabi.png-734c75052acb23a81aa2a7523015fc0e.bptc.ctex"
-path.astc="res://.godot/imported/silahdolabi.png-734c75052acb23a81aa2a7523015fc0e.astc.ctex"
+path.s3tc="res://.godot/imported/silahdolabi.png-734c75052acb23a81aa2a7523015fc0e.s3tc.ctex"
+path.etc2="res://.godot/imported/silahdolabi.png-734c75052acb23a81aa2a7523015fc0e.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/silahdolabi.png"
-dest_files=["res://.godot/imported/silahdolabi.png-734c75052acb23a81aa2a7523015fc0e.bptc.ctex", "res://.godot/imported/silahdolabi.png-734c75052acb23a81aa2a7523015fc0e.astc.ctex"]
+dest_files=["res://.godot/imported/silahdolabi.png-734c75052acb23a81aa2a7523015fc0e.s3tc.ctex", "res://.godot/imported/silahdolabi.png-734c75052acb23a81aa2a7523015fc0e.etc2.ctex"]
 
 [params]
 

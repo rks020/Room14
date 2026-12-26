@@ -58,8 +58,6 @@ def pano_():
     for i in range(3):
         x=-.6+i*.6; K('krem',(x-.27,-.265,.14),(x+.27,-.25,1.35),.006); K('krem',(x-.27,-.265,1.4),(x+.27,-.25,2.05),.006); [m.C(('led_y','led_k','sari','led_y')[(k+i)%4],(x-.18+k*.12,-.265,1.9),.018,-.012,'y',n=14) for k in range(4)]; K('siyah_',(x-.18,-.267,1.55),(x+.18,-.265,1.78),0); K('ekran2',(x-.15,-.269,1.6),(x+.02,-.267,1.74),0); m.C('siyah',(x+.18,-.265,1.0),.03,-.03,'y',n=12); m.F('sari',[(x-.07,0),(x+.07,0),(x,.12)],0,.001,0) if 0 else K('sari',(x-.07,-.267,.9),(x+.07,-.265,1.04),0)
     m.P((-.9,-.27,0),(.9,.25,2.1))
-def ups():
-    m=Mob('ups'); m.K('siyah',(-.4,-.4,.06),(.4,.4,1.5),.012); [m.K('siyah_',(-.34,-.405,.16+i*.045),(.34,-.4,.18+i*.045),0) for i in range(18)]; m.K('ekran',(-.12,-.407,1.2),(.12,-.402,1.36),0); [m.C('plastik',(x,y,0),.035,.06,n=12) for x in(-.32,.32) for y in(-.32,.32)]; m.P((-.4,-.4,0),(.4,.4,1.5))
 def sunucu_():
     m=Mob('sunucudolap'); K=m.K; [K('siyah',(x-.02,y-.02,.05),(x+.02,y+.02,2.1),.004) for x in(-.28,.28) for y in(-.48,.48)]; K('siyah',(-.3,-.5,2.08),(.3,.5,2.12),.008); K('siyah',(-.3,-.5,.03),(.3,.5,.08),.006); [K('siyah',(s*.295-.006,-.46,.08),(s*.295+.006,.46,2.08),0) for s in(-1,1)]; K('siyah',(-.28,.47,.08),(.28,.48,2.08),0)
     z=.1
@@ -79,4 +77,4 @@ def yuruyusyolu(): # izgara platform modulu 2 x 1.6, korkuluklu; ust yuzey z=0
     m=Mob('platform'); [m.K('sari',(-1,s*.8-.04,-.16),(1,s*.8+.04,0),.006) for s in(-1,1)]; [m.K('siyah',(-1,-.78+i*.052,-.035),(1,-.772+i*.052,0),0) for i in range(31)]; [m.K('siyah',(-1+i*.2,-.78,-.03),(-.99+i*.2,.78,-.004),0) for i in range(11)]
 def korkuluk():
     m=Mob('korkuluk'); [m.C('sari',(x,0,0),.021,1.05,n=12) for x in(-.98,0,.98)]; [m.T('sari',[(-1,0,z),(1,0,z)],.021,12) for z in(.55,1.05)]; m.K('sari',(-1,-.006,0),(1,.006,.1),0); m.P((-1,-.03,0),(1,.03,1.07))
-L=[otomat,otomat2,bufe,kahve,tezgahm,ocak,davlumbaz,buzdolabi,asmaraf,kazan,pompa_,vana,pano_,ups,sunucu_,kablokanal,yuruyusyolu,korkuluk]
+L=[otomat,otomat2,bufe,kahve,tezgahm,ocak,davlumbaz,buzdolabi,asmaraf,kazan,pompa_,vana,pano_,sunucu_,kablokanal,yuruyusyolu,korkuluk]

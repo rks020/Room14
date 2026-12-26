@@ -108,5 +108,21 @@ Surum 0.13 eklemeleri
   Flas, yapisma ve esya devrilme sesleri (oyun/ses/bomba, oyun/ses/esya)         yukarida adi gecen CC0 kayitlardan (flash-bang-sound, 25-cc0-bang-firework-sfx, 75-cc0-breaking-falling-hit-sfx, 100-cc0-sfx)
   Bip, sis tislamasi ve teker sesi                                               bu oyun icin sentezlendi (kaynak/ses13.py)
 
+Surum 0.14 eklemeleri
+  Yeni silahlar, birinci sahis (animasyonlu)    DJMaesen (bumstrum), Creative Commons Attribution 4.0 (CC BY 4.0); lisans 26.12.2026'da kaynak kayitlarindan dogrulandi
+    tabanca_agir   "heavy pistol animated"   https://sketchfab.com/3d-models/b7c78c533ced40cd986c44594b778ed6
+    tabanca_seri   "pistol animated"         https://sketchfab.com/3d-models/cbe1e14b09094a09b8b59deca84e2922
+    cift_namlu     "sawnoff animated"        https://sketchfab.com/3d-models/806f8327bed34fc3b0e3911d01f0566d
+    pompali_oto    "rifle Animated"          https://sketchfab.com/3d-models/452f1533cdf74333aefe53b85050ddc3   (fisekler 806f8327... modelinden)
+    tufek_savas    "Rifle Animated"          https://sketchfab.com/3d-models/55e18a2851ba4a23a207015decdbe260
+    tufek_uclu     "fps animated smg"        https://sketchfab.com/3d-models/ea3dad7478624495a5a46f40127b0579
+    Degisiklikler: dokular 1024'e indirildi; kollar oyundaki ortak eldivenli kolla degistirildi (tabanca_seri, pompali_oto, tufek_savas; tabanca_agir yalniz kol dokusu);
+    pompali_oto'da ahsap siyah polimere cevrildi, namlu ve gez/arpacik yenilendi; tufek_savas'ta gez alcaltildi. <kimlik>_dis.glb dosyalari ayni modellerin sadelestirilmis halidir.
+  Hafif makineli ve karabina nisan camlari      ayni modeller; cam saydamlastirildi, kirmizi nokta merkeze alindi (blender/silah/optik.py)
+  Can ignesi (oyun/silah/igne.glb, igne_yer.glb)   enjektor ve hareket bu oyun icin yapildi (blender/silah/igne.py); kollar oyundaki AK modelinin kollaridir (DJMaesen, CC BY 4.0)
+  Kapi ustu durum isigi, guc dolabi ve yenilenen makineler (oyun/mob)   bu oyun icin Blender'da yapildi (blender/mob/k12.py, k13.py, k14.py)
+  chemistry_set ve street_lamp_01 cam dokulari   Poly Haven (CC0) dokularindan uretildi (blender/ayar/cam_dokusu.py)
+  Kirik ahsap dokusu (oyun/doku/KirikAhsap_*)   bu oyun icin uretildi (blender/ayar/kirik_ahsap.py)
+
 Lisans metinleri bu dosyanin yaninda: godot.txt (Godot, Jolt ve ucuncu taraf bilesenler), godot-cpp-MIT.txt, rocketbox-MIT.txt, barlow-OFL.txt
 CC BY 4.0 metni: https://creativecommons.org/licenses/by/4.0/legalcode

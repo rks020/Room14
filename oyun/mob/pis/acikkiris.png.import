@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nyipb2tht3d2"
-path.bptc="res://.godot/imported/acikkiris.png-e8edd1717a3292bc5bf4f58d38c6db18.bptc.ctex"
-path.astc="res://.godot/imported/acikkiris.png-e8edd1717a3292bc5bf4f58d38c6db18.astc.ctex"
+path.s3tc="res://.godot/imported/acikkiris.png-e8edd1717a3292bc5bf4f58d38c6db18.s3tc.ctex"
+path.etc2="res://.godot/imported/acikkiris.png-e8edd1717a3292bc5bf4f58d38c6db18.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/acikkiris.png"
-dest_files=["res://.godot/imported/acikkiris.png-e8edd1717a3292bc5bf4f58d38c6db18.bptc.ctex", "res://.godot/imported/acikkiris.png-e8edd1717a3292bc5bf4f58d38c6db18.astc.ctex"]
+dest_files=["res://.godot/imported/acikkiris.png-e8edd1717a3292bc5bf4f58d38c6db18.s3tc.ctex", "res://.godot/imported/acikkiris.png-e8edd1717a3292bc5bf4f58d38c6db18.etc2.ctex"]
 
 [params]
 

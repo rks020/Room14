@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3ftrteb7fe74"
-path.bptc="res://.godot/imported/turnike.png-2af91f7ebe7c091ad18dbfbfd695d6b5.bptc.ctex"
-path.astc="res://.godot/imported/turnike.png-2af91f7ebe7c091ad18dbfbfd695d6b5.astc.ctex"
+path.s3tc="res://.godot/imported/turnike.png-2af91f7ebe7c091ad18dbfbfd695d6b5.s3tc.ctex"
+path.etc2="res://.godot/imported/turnike.png-2af91f7ebe7c091ad18dbfbfd695d6b5.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/turnike.png"
-dest_files=["res://.godot/imported/turnike.png-2af91f7ebe7c091ad18dbfbfd695d6b5.bptc.ctex", "res://.godot/imported/turnike.png-2af91f7ebe7c091ad18dbfbfd695d6b5.astc.ctex"]
+dest_files=["res://.godot/imported/turnike.png-2af91f7ebe7c091ad18dbfbfd695d6b5.s3tc.ctex", "res://.godot/imported/turnike.png-2af91f7ebe7c091ad18dbfbfd695d6b5.etc2.ctex"]
 
 [params]
 

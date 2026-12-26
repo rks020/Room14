@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://coojr0kqty6t2"
-path.bptc="res://.godot/imported/kapak.png-54aae9bca8e23718e67644bc75bb9c5f.bptc.ctex"
-path.astc="res://.godot/imported/kapak.png-54aae9bca8e23718e67644bc75bb9c5f.astc.ctex"
+path.s3tc="res://.godot/imported/kapak.png-54aae9bca8e23718e67644bc75bb9c5f.s3tc.ctex"
+path.etc2="res://.godot/imported/kapak.png-54aae9bca8e23718e67644bc75bb9c5f.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,7 +13,7 @@ metadata={
 [deps]
 
 source_file="res://mob/pis/kapak.png"
-dest_files=["res://.godot/imported/kapak.png-54aae9bca8e23718e67644bc75bb9c5f.bptc.ctex", "res://.godot/imported/kapak.png-54aae9bca8e23718e67644bc75bb9c5f.astc.ctex"]
+dest_files=["res://.godot/imported/kapak.png-54aae9bca8e23718e67644bc75bb9c5f.s3tc.ctex", "res://.godot/imported/kapak.png-54aae9bca8e23718e67644bc75bb9c5f.etc2.ctex"]
 
 [params]
 
