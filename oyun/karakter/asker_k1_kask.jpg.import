@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://r0hw44sveoox"
-path="res://.godot/imported/asker_k1_kask.jpg-8950b82e4f8d7c7887ccbd5c14c88713.ctex"
+path.bptc="res://.godot/imported/asker_k1_kask.jpg-8950b82e4f8d7c7887ccbd5c14c88713.bptc.ctex"
+path.astc="res://.godot/imported/asker_k1_kask.jpg-8950b82e4f8d7c7887ccbd5c14c88713.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "a01bd95066eb6b590ce07d8837b36f29"
@@ -14,18 +16,18 @@ generator_parameters={
 [deps]
 
 source_file="res://karakter/asker_k1_kask.jpg"
-dest_files=["res://.godot/imported/asker_k1_kask.jpg-8950b82e4f8d7c7887ccbd5c14c88713.ctex"]
+dest_files=["res://.godot/imported/asker_k1_kask.jpg-8950b82e4f8d7c7887ccbd5c14c88713.bptc.ctex", "res://.godot/imported/asker_k1_kask.jpg-8950b82e4f8d7c7887ccbd5c14c88713.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -43,4 +45,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

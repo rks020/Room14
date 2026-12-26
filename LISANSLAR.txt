@@ -85,6 +85,13 @@ Surum 0.9 eklemeleri
   Asker yuzleri      Microsoft Rocketbox Avatar Library, yalniz bas ve bas dokusu, MIT: Gardener_Male_01, Delivery_Male_01, Business_Male_04,
                      Medical_Male_03, Sports_Male_01, Male_Adult_11 / 12 / 13, Wood_Male_01, Security_Male_01, Military_Male_03 / 04 / 05, Police_Male_06
                      https://github.com/microsoft/Microsoft-Rocketbox  (oyun/karakter/yuz_01..14; ten, sakal, yara ve gozenek yeniden islendi; yuz_m1..m3 asker_1 maskesinden)
+                     yuz_15..28 (ayni kutuphane, MIT): Business_Male_02 / 05 / 07, Male_Adult_03 / 07 / 14 / 16 / 20, Police_Male_01 / 04 / 07, Sports_Male_02,
+                     Construction_Male_05, Pilot_Male_02
+  Kadin askerler     Microsoft Rocketbox Avatar Library, MIT  https://github.com/microsoft/Microsoft-Rocketbox
+                     Govde (oyun/karakter/asker_k1, asker_k2): Military_Female_01, yeniden oranlandi ve boyandi, amblemler silindi; bere bu oyun icin yapildi
+                     Yuzler (yuz_k01..k10): Female_Adult_02 / 04 / 06 / 07, Military_Female_02, Medical_Female_01 / 02, Sports_Female_01 / 02, Pilot_Female_01;
+                     sac kesimi icin olcu alinan bas: Female_Adult_13
+  Asker donanimi     oyun/karakter/donanim.glb (canta, dizlik, atki, gozluk, fener, telsiz, kese, kilif, kol bandi)   bu oyun icin betikle yapildi (blender/karakter/donanim.py)
   Kule, siluet, sokak penceresi, duvar parcalari, neon, tirabzan ve kir_akma dokulari   bu proje icin betikle uretildi (blender/mob/bina_dis.py, sokak_ek.py)
   Yeni konusmalar    Piper TTS Ingilizce: ljspeech (kamu mali), john, norman, bryce, joe (0.5 surumundeki ayni sesler)
 

@@ -3,29 +3,31 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh4w8pfribcv5"
-path="res://.godot/imported/yuz_k03_n.jpg-019c6aec98ec48a772a5c6c840b92ca6.ctex"
+path.bptc="res://.godot/imported/yuz_k03_n.jpg-019c6aec98ec48a772a5c6c840b92ca6.bptc.ctex"
+path.astc="res://.godot/imported/yuz_k03_n.jpg-019c6aec98ec48a772a5c6c840b92ca6.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "f7016141ba37132e128cc5a91783385b"
+"md5": "473143eccd18b24ece447290f4a8ea7c"
 }
 
 [deps]
 
 source_file="res://karakter/yuz_k03_n.jpg"
-dest_files=["res://.godot/imported/yuz_k03_n.jpg-019c6aec98ec48a772a5c6c840b92ca6.ctex"]
+dest_files=["res://.godot/imported/yuz_k03_n.jpg-019c6aec98ec48a772a5c6c840b92ca6.bptc.ctex", "res://.godot/imported/yuz_k03_n.jpg-019c6aec98ec48a772a5c6c840b92ca6.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -43,4 +45,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

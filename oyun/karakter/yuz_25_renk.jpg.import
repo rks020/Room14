@@ -3,29 +3,31 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rxkt3oab67x"
-path="res://.godot/imported/yuz_25_renk.jpg-0d198c38e3455881002468f7e8f81fdb.ctex"
+path.bptc="res://.godot/imported/yuz_25_renk.jpg-0d198c38e3455881002468f7e8f81fdb.bptc.ctex"
+path.astc="res://.godot/imported/yuz_25_renk.jpg-0d198c38e3455881002468f7e8f81fdb.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "77df3e925e8c6c6bfb9a2cd4370a97e9"
+"md5": "79ab7bf388364cebbc76f7639636d146"
 }
 
 [deps]
 
 source_file="res://karakter/yuz_25_renk.jpg"
-dest_files=["res://.godot/imported/yuz_25_renk.jpg-0d198c38e3455881002468f7e8f81fdb.ctex"]
+dest_files=["res://.godot/imported/yuz_25_renk.jpg-0d198c38e3455881002468f7e8f81fdb.bptc.ctex", "res://.godot/imported/yuz_25_renk.jpg-0d198c38e3455881002468f7e8f81fdb.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -43,4 +45,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

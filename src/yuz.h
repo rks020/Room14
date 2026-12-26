@@ -11,7 +11,7 @@ struct Yuz{
   static int kimlik(int model,int yuz); // ayni gorunen yuzler ayni kimlik
   static int sec(int model,const std::vector<int> &dolu); // dolu: sahnedeki kimlikler. Bos yuz yoksa en eski kullanilan
   static bool bosVar(int model,const std::vector<int> &dolu); static String ad(int model,int yuz);
-  static bool tak(MeshInstance3D *m,int model,int yuz); // birlesik ag onbellekte
+  static int sira(int model,const std::string &ad); /* listede yoksa ekler */ static void birak(const std::vector<std::string> &kalan); /* bu katta gerekmeyen yuzleri bellekten atar */ static bool tak(MeshInstance3D *m,int model,int yuz); // birlesik ag onbellekte
   static float zarf(const std::string &kayit,float t,bool &bitti); // konusma kaydinin o andaki sesi 0..1
   void kur(Skeleton3D *s); void adim(float dt,const Girdi &g,float uzak); void konus(const std::string &kayit){ soz=kayit; sozT=0; } void vuruldu(float g){ aciT=std::max(aciT,.35f+g*.5f); } void bagirsin(float sn){ bagT=std::max(bagT,sn); }
   float agirlik(int m) const{ return w[m]; } bool acikMi() const{ return acik; } int zorla=-1; /* deneme: tek mimik */

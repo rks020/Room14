@@ -21,9 +21,9 @@ Y = {
  13: dict(a="Adults/Male_Adult_11", d="m001", doy=.82, k=.88, sakal=.35, srenk=(.32, .15, .06)),
  14: dict(a="Professions/Military_Male_03", d="sm004", doy=.80, k=.95, gozluk=1, sakal=.30, srenk=(.14, .10, .07)),
  15: dict(a="Professions/Business_Male_02", d="m008", doy=.80, k=.95),
- 16: dict(a="Professions/Business_Male_05", d="m016", doy=.86, k=1.0),
+ 16: dict(cene=.006, a="Professions/Business_Male_05", d="m016", doy=.86, k=1.0),
  17: dict(a="Professions/Business_Male_07", d="m018", doy=.74, k=.92),
- 18: dict(a="Adults/Male_Adult_03", d="m004", doy=.72, k=.94, iz=[(-.030, 1.712), (-.036, 1.702), (-.044, 1.690)]),
+ 18: dict(cene=.008, a="Adults/Male_Adult_03", d="m004", doy=.72, k=.94, iz=[(-.030, 1.712), (-.036, 1.702), (-.044, 1.690)]),
  19: dict(a="Adults/Male_Adult_07", d="m013", doy=.84, k=.95, sakal=.45, srenk=(.05, .035, .025)),
  20: dict(a="Adults/Male_Adult_14", d="m012", doy=.70, k=.92, sakal=.35, srenk=(.20, .16, .13)),
  21: dict(a="Adults/Male_Adult_16", d="m019", doy=.80, k=.93),
@@ -32,11 +32,11 @@ Y = {
  24: dict(a="Professions/Police_Male_04", d="m173", doy=.80, k=.94, sapka=1.65, iz=[(.020, 1.640), (.027, 1.632), (.036, 1.628)]),
  25: dict(a="Professions/Sports_Male_02", d="m301", doy=.82, k=.94),
  26: dict(a="Professions/Police_Male_01", d="m220", doy=.84, k=1.0, sapka=1),
- 27: dict(a="Professions/Construction_Male_05", d="m104", doy=.74, k=.92, sakal=.40, srenk=(.26, .20, .14)),
+ 27: dict(cene=.004, a="Professions/Construction_Male_05", d="m104", doy=.74, k=.92, sakal=.40, srenk=(.26, .20, .14)),
  28: dict(a="Professions/Pilot_Male_02", d="m151", doy=.78, k=.94, sapka=1, kaynak=1.702, sac=(.085, .070, .058)),
  # kadinlar: 101.. -> yuz_k01..  cil: cil yogunlugu, boya: yuz boyasi, orgu: enseye orgu (sac rengi dokunun kendisinden)
  101: dict(a="Adults/Female_Adult_04", d="f004", kuyruk=1, tepe=1, doy=.82, k=.95, iz=[(.046, 1.712), (.050, 1.700), (.052, 1.690)]),
- 102: dict(a="Professions/Military_Female_02", d="sf004", ense=.93, cene=.005, doy=.86, k=.95),
+ 102: dict(a="Professions/Military_Female_02", d="sf004", ense=.93, cene=.010, doy=.86, k=.95),
  103: dict(a="Professions/Medical_Female_01", d="f152", cene=.004, kuyruk=1, doy=.84, k=.92),
  104: dict(a="Adults/Female_Adult_02", d="f002", cene=.004, kuyruk=1, doy=.74, k=.92, orgu=1),
  105: dict(a="Professions/Medical_Female_02", d="f153", cene=.004, kuyruk=1, doy=.76, k=.92, orgu=1),
@@ -111,6 +111,49 @@ def orgu(me): # enseden sirta uc tutamli orgu; doku: basin arkasindaki sac bolge
             fc = bm.faces.new(q if ters == 0 else q[::-1]); fc.material_index = m0
             for l in fc.loops: l[uv].uv = u0
     bm.to_mesh(me.data); bm.free()
+def kapak_kapat(arm, me): # goz_kirp'te goz kuresi hala gorunuyorsa kapak agirligi en az gereken kadar artar (dinlenme bicimi degismez)
+    import mimik; from mathutils.bvhtree import BVHTree; C_ = mimik.C.inverted(); D = {k: (lambda s: Matrix.Translation(s) @ M @ Matrix.Translation(-s))(arm.data.bones[k].head_local - C_ @ mimik.REST[k][0].translation) for k, M in mimik.delta("goz_kirp", 1).items()}
+    d = me.data; g = {q.index: q.name for q in me.vertex_groups}; W = [{g[q.group]: q.weight for q in v.groups} for v in d.vertices]; GZ = {v.index for v in d.vertices if max(W[v.index].get("Bip01 LEye", 0), W[v.index].get("Bip01 REye", 0)) > .9}; E = [arm.data.bones[f"Bip01 {k}Eye"].head_local for k in "LR"]; P_ = [p.vertices[:] for p in d.polygons]
+    def carp(w, a, b):
+        t = {k: (w[k] * (a if "Top" in k else b)) for k in w if "EyeBlink" in k}; s = sum(t.values())
+        if not s: return w
+        if s > 1: t = {k: v / s for k, v in t.items()}; s = 1
+        o = {k: v for k, v in w.items() if k not in t}; so = sum(o.values()); return {**t, **{k: v * (1 - s) / so for k, v in o.items() if so > 1e-6}}
+    def acik(a, b):
+        K = []
+        for v in d.vertices:
+            w = carp(W[v.index], a, b); M = Matrix.Identity(4) * 0; t = sum(w.values()) or 1
+            for k, q in w.items(): M += D.get(k, Matrix()) * (q / t)
+            K.append(M @ v.co if w else v.co.copy())
+        T = BVHTree.FromPolygons(K, P_); n = 0
+        for e in E:
+            for i in range(-8, 9):
+                for j in range(-7, 6): h = T.ray_cast(Vector((e.x + i * .002, -.4, e.z + j * .0015)), Vector((0, 1, 0))); n += h[2] is not None and all(q in GZ for q in P_[h[2]])
+        return n
+    sec = None; n0 = acik(1, 1)
+    for a, b in ((1, 1), (1.1, 1), (1.2, 1.1), (1.3, 1.2), (1.45, 1.35), (1.6, 1.5), (1.8, 1.8), (2.1, 2.1)):
+        n = acik(a, b)
+        if sec is None or n < sec[0] - 1: sec = (n, a, b)
+        if n <= 3: break
+    if sec[1:] != (1, 1):
+        ix = {v: k for k, v in g.items()}
+        for v in d.vertices:
+            if any("EyeBlink" in k for k in W[v.index]): [me.vertex_groups[ix[k]].add([v.index], q, "REPLACE") for k, q in carp(W[v.index], *sec[1:]).items()]
+    print("  kapak acik isin", n0, "->", sec)
+def kapak_normal(arm, me): # oyun, kapak normalini kemikle dondurur; dinlenme normali oyle yazilir ki goz KAPALIYKEN dogru baksin (yoksa goz cukuru kararir)
+    import mimik; C_ = mimik.C.inverted(); D = {k: (lambda s: Matrix.Translation(s) @ M @ Matrix.Translation(-s))(arm.data.bones[k].head_local - C_ @ mimik.REST[k][0].translation) for k, M in mimik.delta("goz_kirp", 1).items()}
+    d = me.data; g = {q.index: q.name for q in me.vertex_groups}; n = len(d.vertices); Q = []; T = np.zeros(n); kp = d.copy()
+    for v in d.vertices:
+        w = sum(q.weight for q in v.groups) or 1; M = Matrix.Identity(4) * 0
+        for q in v.groups: M += D.get(g[q.group], Matrix()) * (q.weight / w)
+        Q.append(M); c = M @ v.co; kp.vertices[v.index].co = c; T[v.index] = sum(q.weight for q in v.groups if "EyeBlink" in g[q.group]) / w
+    kp.update(); T1 = T.copy()
+    for e in d.edges: a, b = e.vertices; T1[a] = max(T1[a], T[b] * .6); T1[b] = max(T1[b], T[a] * .6)
+    N = [Vector(q.vector) for q in d.corner_normals]; K = [Vector(q.vector) for q in kp.vertex_normals]; say = 0
+    for i, l in enumerate(d.loops):
+        v = l.vertex_index
+        if T1[v] > .03: k = (Q[v].to_3x3().inverted() @ K[v]).normalized(); t = min(1, T1[v] * 2.2) * .85; N[i] = (N[i] * (1 - t) + k * t).normalized(); say += 1
+    d.normals_split_custom_set([q[:] for q in N]); bpy.data.meshes.remove(kp); print("  kapak normali", say)
 def yap(no):
     A = Y[no]; bpy.ops.wm.read_factory_settings(use_empty=True); rng = np.random.default_rng(no); ad = A["a"].split("/")[1]; T = f"{RB}{A['a']}/Textures/{A['d']}_head_"
     bpy.ops.import_scene.fbx(filepath=f"{RB}{A['a']}/Export/{ad}.fbx"); arm = next(o for o in bpy.data.objects if o.type == "ARMATURE"); me = next(o for o in bpy.data.objects if o.type == "MESH"); arm.animation_data_clear()
@@ -126,6 +169,12 @@ def yap(no):
         if A.get("gozluk") and a[1] < -.12 and a[2] > 1.64 and b[2] < 1.73: S += k; print("  gozluk", no, len(k))
     bmesh.ops.delete(bm, geom=S, context="FACES"); bmesh.ops.delete(bm, geom=[f for f in bm.faces if max(v.co.z for v in f.verts) < 1.478 or (max(v.co.z for v in f.verts) < 1.535 and max(abs(v.co.x) for v in f.verts) > .079)], context="FACES"); bm.to_mesh(me.data); bm.free()
     if A.get("kuyruk"): kuyruk(me, max(.009, A["kuyruk"] % 1))
+    if kad and not A.get("esarp"): # gogus derisi yakanin altinda kalir: poz alinca yelekten cikmasin
+        bm = bmesh.new(); bm.from_mesh(me.data); bmesh.ops.delete(bm, geom=[f for f in bm.faces if max(v.co.z for v in f.verts) < 1.507], context="FACES")
+        for v in bm.verts:
+            t = max(0, min(1, (1.535 - v.co.z) / .03))
+            if t: v.co.x *= 1 - .22 * t; v.co.y = -.012 + (v.co.y + .012) * (1 - .12 * t)
+        bm.to_mesh(me.data); bm.free()
     if A.get("ense"): # ensedeki sac kabarigi iceri
         for v in me.data.vertices:
             t = max(0, min(1, (v.co.y - .005) / .03)) * max(0, min(1, (v.co.z - 1.56) / .02)); v.co.x *= 1 - (1 - A["ense"]) * t; v.co.y *= 1 - 1.6 * (1 - A["ense"]) * t
@@ -161,7 +210,7 @@ def yap(no):
             print("  dis", no, v.index, [round(x, 3) for x in q], round(cw[v.index], 2))
     if A.get("orgu"): orgu(me); sap = np.concatenate([sap, np.zeros(len(me.data.vertices) - len(sap), np.float32)])
     # --- haritalar: konum + bolge agirliklari
-    G = {g.index: g.name.replace("Bip01 ", "") for g in me.vertex_groups}; n = len(me.data.vertices); W = np.zeros((n, 3 + 6), np.float32); W[:, 8] = sap
+    G = {g.index: g.name.replace("Bip01 ", "") for g in me.vertex_groups}; n = len(me.data.vertices); W = np.zeros((n, 3 + 7), np.float32); W[:, 8] = sap
     for v in me.data.vertices:
         W[v.index, :3] = v.co[:]
         for g in v.groups:
@@ -171,6 +220,7 @@ def yap(no):
             if k in ("MNose", "MMiddleEyebrow"): W[v.index, 5] += g.weight
             if "Eyebrow" in k: W[v.index, 6] += g.weight
             if k == "MTongue": W[v.index, 7] += g.weight
+            if "EyeBlink" in k: W[v.index, 9] += g.weight
     H, D = raster(me.data, W); X, Yy, Z = H[..., 0], H[..., 1], H[..., 2]; goz, dud, tz, kas = (bul(H[..., i], 1) for i in (3, 4, 5, 6)); goz = (goz > .9).astype(np.float32); goz = bul(goz, 1)
     cf = T + "color_acu.tga" if os.path.exists(T + "color_acu.tga") else T + "color.tga"; c = lin(oku(cf)); A = {**A, "k": A["k"] * (1 if no in (2, 6, 7, 10) else .82)}; L = c.mean(2); c = (c * A["doy"] + L[..., None] * (1 - A["doy"])) * A["k"]
     sp = bul(yum(.02, .45, H[..., 8]), 2) * D
@@ -195,6 +245,8 @@ def yap(no):
     c = np.where(goz[..., None] > .5, c * .82, c)
     if kad: # dudak boyasi ve far solar: sahada makyaj yok
         dm = yum(.25, .6, dud) * D * (1 - goz); Ld = c.mean(2, keepdims=True); tn = c[(ten > .8) & (Z > 1.62) & (Yy < -.06)].mean(0); tn = tn / tn.mean(); c = c + (Ld * (tn * np.array([1.10, .93, .94], np.float32)) * .95 - c) * (.55 * dm[..., None]); gk = np.exp(-((np.abs(X) - .032) / .022) ** 2 - ((Z - 1.690) / .013) ** 2) * (Yy < -.07) * ten; c = c + (c.mean(2, keepdims=True) * tn * 1.05 - c) * (.6 * gk[..., None])
+    kp = np.clip(bul(yum(.30, .65, H[..., 9]), 1), 0, 1) * D * (1 - goz); tn_ = np.median(c[(ten > .8) & (Z > 1.63) & (Z < 1.70) & (Yy < -.06)], 0); Lk = c.mean(2, keepdims=True); hd_ = float(tn_.mean()) * .66 # kapak derisi: kapaninca koyu far lekesi degil ten gorunsun, kirpik cizgisi kalir
+    c = c + (tn_ * .66 / max(hd_, 1e-4) * (hd_ * .75 + .25 * Lk) - c) * (kp[..., None] * yum(hd_, hd_ * .55, Lk) * .9)
     if A.get("cil"):
         r_ = np.zeros((N_, N_), np.float32); q = rng.integers(0, N_, (9000, 2)); r_[q[:, 0], q[:, 1]] = rng.uniform(.3, 1, 9000); r_ = bul(bul(r_, 1), 1) * 9; bl = np.exp(-((Z - 1.660) / .020) ** 2) * yum(.068, .045, np.abs(X)) * (Yy < -.06) * ten + .18 * ten * (Z > 1.60); q = np.clip(r_ * bl * 1.1, 0, .75)[..., None]; c = c * (1 - q) + c * np.array([.62, .42, .30], np.float32) * q
     if A.get("boya"): # iki yanakta ve alinda capraz kamuflaj boyasi, kenari silik
@@ -222,6 +274,8 @@ def yap(no):
     for a in list(bpy.data.actions): bpy.data.actions.remove(a)
     me.data.uv_layers[0].name = "UVMap"; me.name = me.data.name = "Yuz"; me.modifiers.clear(); me.parent = None; me.matrix_world = Matrix(); arm.name = arm.data.name = "Iskelet"; me.parent = arm; me.modifiers.new("Armature", "ARMATURE").object = arm; bpy.context.view_layer.objects.active = me; bpy.ops.object.vertex_group_limit_total(limit=4); bpy.ops.object.vertex_group_normalize_all(lock_active=False)
     bpy.ops.object.select_all(action="DESELECT"); arm.select_set(True); me.select_set(True); f = f"{P}/oyun/karakter/yuz_{et(no)}.glb"
+    bos_ = [v.index for v in me.data.vertices if sum(g.weight for g in v.groups) < .01]; bos_ and (me.vertex_groups.get("Bip01 Head") or me.vertex_groups.new(name="Bip01 Head")).add(bos_, 1, "REPLACE") # agirliksiz kose 81. kemik dogurur, oyun yuzu almaz
+    kapak_kapat(arm, me); kapak_normal(arm, me)
     bpy.ops.export_scene.gltf(filepath=f, use_selection=True, export_animations=False, export_image_format="JPEG", export_jpeg_quality=90, export_vertex_color="NONE"); print("YUZ", no, ad, "ucgen", sum(len(p.vertices) - 2 for p in me.data.polygons), "KB", os.path.getsize(f) // 1000, "ten", [round(float(x), 3) for x in c[(ten > .8) & D].mean(0)])
 M_ = {"m1": dict(maske=(.050, .052, .036), ten=(1.75, 1.60, 1.50), yukari=1), "m2": dict(maske=(.012, .013, .015), ten=(.42, .36, .32), yukari=0), "m3": dict(maske=(.115, .085, .055), ten=(1.25, 1.12, 1.0), yukari=1)}
 def maskeli(ad): # asker_1 kar maskesi cesitleri: maske rengi, goz cevresi teni, gozluk kaskta ya da gozde
@@ -241,6 +295,6 @@ def maskeli(ad): # asker_1 kar maskesi cesitleri: maske rengi, goz cevresi teni,
         if l.from_node.type == "TEX_IMAGE" and l.from_node is not t: l.from_node.image.name = ("n" if l.to_node.type == "NORMAL_MAP" else "orm")
     for o in list(bpy.data.objects):
         if o not in (me, arm): bpy.data.objects.remove(o)
-    me.name = me.data.name = "Yuz"; bpy.ops.object.select_all(action="DESELECT"); arm.select_set(True); me.select_set(True); f = f"{P}/oyun/karakter/yuz_{ad}.glb"; bpy.ops.export_scene.gltf(filepath=f, use_selection=True, export_animations=False, export_image_format="JPEG", export_jpeg_quality=90, export_vertex_color="NONE"); print("YUZ", ad, "ucgen", sum(len(p.vertices) - 2 for p in me.data.polygons), "KB", os.path.getsize(f) // 1000)
+    me.name = me.data.name = "Yuz"; bpy.ops.object.select_all(action="DESELECT"); arm.select_set(True); me.select_set(True); f = f"{P}/oyun/karakter/yuz_{ad}.glb"; kapak_kapat(arm, me); kapak_normal(arm, me); bpy.ops.export_scene.gltf(filepath=f, use_selection=True, export_animations=False, export_image_format="JPEG", export_jpeg_quality=90, export_vertex_color="NONE"); print("YUZ", ad, "ucgen", sum(len(p.vertices) - 2 for p in me.data.polygons), "KB", os.path.getsize(f) // 1000)
 if __name__ == "__main__":
     for n in (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [*map(et, Y), *M_]): maskeli(n) if n in M_ else yap(int(n[1:]) + 100 if n[0] == "k" else int(n))
