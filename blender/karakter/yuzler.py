@@ -25,7 +25,7 @@ Y = {
  17: dict(a="Professions/Business_Male_07", d="m018", doy=.74, k=.92),
  18: dict(cene=.008, a="Adults/Male_Adult_03", d="m004", doy=.72, k=.94, iz=[(-.030, 1.712), (-.036, 1.702), (-.044, 1.690)]),
  19: dict(a="Adults/Male_Adult_07", d="m013", doy=.84, k=.95, sakal=.45, srenk=(.05, .035, .025)),
- 20: dict(a="Adults/Male_Adult_14", d="m012", doy=.70, k=.92, sakal=.35, srenk=(.20, .16, .13)),
+ 20: dict(a="Adults/Male_Adult_14", d="m012", yaka=1, doy=.70, k=.92, sakal=.35, srenk=(.20, .16, .13)),
  21: dict(a="Adults/Male_Adult_16", d="m019", doy=.80, k=.93),
  22: dict(a="Adults/Male_Adult_20", d="m027", doy=.78, k=.92, sakal=.60, srenk=(.085, .055, .04)),
  23: dict(a="Professions/Police_Male_07", d="m176", doy=.80, k=.95),
@@ -34,6 +34,17 @@ Y = {
  26: dict(a="Professions/Police_Male_01", d="m220", doy=.84, k=1.0, sapka=1),
  27: dict(cene=.004, a="Professions/Construction_Male_05", d="m104", doy=.74, k=.92, sakal=.40, srenk=(.26, .20, .14)),
  28: dict(a="Professions/Pilot_Male_02", d="m151", doy=.78, k=.94, sapka=1, kaynak=1.702, sac=(.085, .070, .058)),
+ 29: dict(a="Adults/Male_Adult_10", d="m024", doy=.80, k=.95),
+ 30: dict(a="Adults/Male_Adult_04", d="m006", kaynak=1.712, sac=(.014, .011, .010), cene=.008, doy=.84, k=1.0, sakal=.35, srenk=(.035, .028, .024)),
+ 31: dict(a="Adults/Male_Adult_15", d="m204", cene=.007, sapka=1, doy=.82, k=.95),
+ 32: dict(a="Adults/Male_Adult_19", d="m250", sapka=1, doy=.80, k=.95),
+ 33: dict(a="Adults/Male_Adult_18", d="m023", doy=.86, k=1.15),
+ 34: dict(a="Professions/Business_Male_06", d="m025", cene=.006, doy=.80, k=.94, sakal=.45, srenk=(.06, .045, .035)),
+ 35: dict(a="Adults/Male_Adult_06", d="m011", doy=.80, k=.93),
+ 36: dict(a="Professions/Police_Male_03", d="m172", sapka=1.68, doy=.72, k=.92, sakal=.30, srenk=(.16, .11, .08)),
+ 37: dict(a="Professions/Sports_Male_04", d="m026", yaka=1, doy=.80, k=.94, sakal=.55, srenk=(.07, .05, .04)),
+ 38: dict(a="Professions/Pilot_Male_03", d="m167", yaka=1, sapka=1.68, doy=.86, k=.94, sakal=.30, srenk=(.24, .20, .17)),
+ 39: dict(a="Adults/Male_Adult_08", d="m014", doy=.80, k=.95, iz=[(-.046, 1.706), (-.050, 1.694), (-.050, 1.682)]),
  # kadinlar: 101.. -> yuz_k01..  cil: cil yogunlugu, boya: yuz boyasi, orgu: enseye orgu (sac rengi dokunun kendisinden)
  101: dict(a="Adults/Female_Adult_04", d="f004", kuyruk=1, tepe=1, doy=.82, k=.95, iz=[(.046, 1.712), (.050, 1.700), (.052, 1.690)]),
  102: dict(a="Professions/Military_Female_02", d="sf004", ense=.93, cene=.010, doy=.86, k=.95),
@@ -45,6 +56,10 @@ Y = {
  108: dict(a="Professions/Sports_Female_01", d="f021", doy=.78, k=.94, boya=(.022, .026, .016)),
  109: dict(a="Professions/Sports_Female_02", d="f013", kuyruk=.030, ense=.95, tepe=1, doy=.80, k=.93),
  110: dict(a="Professions/Pilot_Female_01", d="f168", cene=.005, doy=.78, k=.92, iz=[(-.034, 1.655), (-.043, 1.648), (-.050, 1.636)]),
+ 111: dict(a="Professions/Business_Female_02", d="f015", cene=.004, doy=.74, k=.92),
+ 112: dict(a="Professions/Business_Female_04", d="f020", kuyruk=1, cene=.004, doy=.84, k=.94),
+ 113: dict(a="Adults/Female_Adult_12", d="f012", kuyruk=1, cene=.004, doy=.78, k=.93),
+ 114: dict(a="Professions/Business_Female_01", d="f014", cene=.018, doy=.88, k=1.0),
 }
 et = lambda no: f"k{no - 100:02d}" if no > 100 else f"{no:02d}"
 lin = lambda a: np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4).astype(np.float32); srgb = lambda a: np.where(a <= .0031308, a * 12.92, 1.055 * np.clip(a, 1e-9, 1) ** (1 / 2.4) - .055).astype(np.float32)
@@ -165,7 +180,7 @@ def yap(no):
         v = [x.co for f in k for x in f.verts]; a = [min(q[i] for q in v) for i in range(3)]; b = [max(q[i] for q in v) for i in range(3)]
         if b[2] < (1.51 if kad else 1.47): S += k
         if kad and len(k) < 400 and a[2] > 1.52 and min(abs(a[0]), abs(b[0])) > .052: S += k; print("  kupe", no, len(k), [round(x, 3) for x in a + b])
-        if A.get("sapka") and a[2] > (1.69 if A["sapka"] == 1 else A["sapka"]) and b[2] > 1.75: S += k; print("  sapka", no, len(k), [round(x, 3) for x in a + b])
+        if A.get("sapka") and a[2] > (1.69 if A["sapka"] == 1 else A["sapka"]) and b[2] > 1.74: S += k; print("  sapka", no, len(k), [round(x, 3) for x in a + b])
         if A.get("gozluk") and a[1] < -.12 and a[2] > 1.64 and b[2] < 1.73: S += k; print("  gozluk", no, len(k))
     bmesh.ops.delete(bm, geom=S, context="FACES"); bmesh.ops.delete(bm, geom=[f for f in bm.faces if max(v.co.z for v in f.verts) < 1.478 or (max(v.co.z for v in f.verts) < 1.535 and max(abs(v.co.x) for v in f.verts) > .079)], context="FACES"); bm.to_mesh(me.data); bm.free()
     if A.get("kuyruk"): kuyruk(me, max(.009, A["kuyruk"] % 1))
@@ -175,6 +190,8 @@ def yap(no):
             t = max(0, min(1, (1.535 - v.co.z) / .03))
             if t: v.co.x *= 1 - .22 * t; v.co.y = -.012 + (v.co.y + .012) * (1 - .12 * t)
         bm.to_mesh(me.data); bm.free()
+    if A.get("yaka"): # boyun etegi gomlek yakasinin icine cekilir
+        for v in me.data.vertices: t = max(0, min(1, (1.540 - v.co.z) / .035)); v.co.x *= 1 - .16 * t; v.co.y = -.012 + (v.co.y + .012) * (1 - .14 * t)
     if A.get("ense"): # ensedeki sac kabarigi iceri
         for v in me.data.vertices:
             t = max(0, min(1, (v.co.y - .005) / .03)) * max(0, min(1, (v.co.z - 1.56) / .02)); v.co.x *= 1 - (1 - A["ense"]) * t; v.co.y *= 1 - 1.6 * (1 - A["ense"]) * t

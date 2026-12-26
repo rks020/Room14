@@ -1,6 +1,6 @@
 extends SceneTree
 # yuzler.json "kisi" listesini oyundaki gibi giydirir (yuz + ton + donanim) ve cekler
-# godot --path oyun -s ../blender/ayar/kisibak.gd -- <cikti_onek> <tam|bust|bas|uzak=m> <ad,ad|hepsi|kadin> [klip:kare(0..1)] [mimik] [aci] [sutun]
+# godot --path oyun -s ../blender/ayar/kisibak.gd -- <cikti_onek> <tam|bust|bas|uzak=m> <ad,ad|hepsi|kadin|operator> [klip:kare(0..1)] [mimik] [aci] [sutun]
 var J: Dictionary; var M: Dictionary; var KL := {}; var AD := []
 func hareket() -> void: # hareket.bin: klip -> kareler
 	var f := FileAccess.open("res://karakter/hareket.bin", FileAccess.READ); f.get_buffer(4); var B := f.get_32(); var K := f.get_32()
@@ -25,7 +25,24 @@ func giydir(k: Dictionary) -> Node3D: # C++ tarafina ornek
 		var x: MeshInstance3D = D.find_child(d.ad, true, false).duplicate(); var b := BoneAttachment3D.new(); s.add_child(b); b.bone_name = d.kemik; b.add_child(x); var y: Array = d.yer
 		x.transform = Transform3D(Vector3(y[0], y[1], y[2]), Vector3(y[3], y[4], y[5]), Vector3(y[6], y[7], y[8]), Vector3(y[9], y[10], y[11]))
 		for i in x.mesh.get_surface_count(): var t: StandardMaterial3D = x.mesh.surface_get_material(i); if String(t.resource_name) == "kumas": t = t.duplicate(); t.albedo_color = Color(d.renk[0], d.renk[1], d.renk[2]); x.set_surface_override_material(i, t)
+	if k.has("rol"): rol(k, m, s)
 	D.free(); g.scale = Vector3(k.en, k.boy, k.en); return g
+func rol(k: Dictionary, m: MeshInstance3D, s: Skeleton3D) -> void: # "operator" listesi: kask/zirh/kalkan mob parcalari, duz renklerle
+	for i in m.mesh.get_surface_count(): if m.mesh.surface_get_material(i).resource_name == "night_vis_goggles" and not k.gece_gorus: var t := StandardMaterial3D.new(); t.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR; t.albedo_color = Color(0, 0, 0, 0); m.set_surface_override_material(i, t)
+	var P := {k.kalkan: ""} if k.rol == "kalkanli" else {k.kask: "Head", "zirh_gogus": "Spine1", "zirh_bel": "Pelvis", "zirh_omuzL": "L UpperArm", "zirh_omuzR": "R UpperArm", "zirh_butL": "L Thigh", "zirh_butR": "R Thigh", "zirh_kavalL": "L Calf", "zirh_kavalR": "R Calf"}
+	var R := {"zirh": Color(.16, .17, .18), "zirh2": Color(.09, .095, .10), "siyah": Color(.04, .04, .045), "siyah_": Color(.01, .01, .01), "celik": Color(.35, .36, .38), "sari": Color(.6, .4, .03), "kirmiziboya": Color(.4, .03, .02), "maskebeyaz": Color(.6, .58, .53), "kalkancam": Color(.1, .12, .13, .5)}
+	for ad in P:
+		var N: Node = load("res://mob/" + ad + ".glb").instantiate(); var x: MeshInstance3D
+		for q in N.find_children("*", "MeshInstance3D", true, false) + ([N] if N is MeshInstance3D else []): if not String(q.name).begins_with("kol"): x = q
+		x = x.duplicate(); N.free()
+		for i in x.mesh.get_surface_count():
+			var n := String(x.mesh.surface_get_material(i).resource_name); var t := StandardMaterial3D.new(); t.albedo_color = R.get(n, Color(1, .1, .05)); t.roughness = .5; t.metallic = .3 if n in ["zirh", "zirh2", "celik"] else 0.
+			if not R.has(n): t.emission_enabled = true; t.emission = Color(1, .1, .05); t.emission_energy_multiplier = 3
+			if n.begins_with("zirh") and k.has("zirh_renk"): t.albedo_color *= Color(k.zirh_renk[0], k.zirh_renk[1], k.zirh_renk[2])
+			x.set_surface_override_material(i, t)
+		if P[ad] == "" and OS.has_environment("KALKANYOK"): x.free(); continue
+		if P[ad] == "": s.get_parent().add_child(x); x.position = Vector3(.42, 1.15, .34); x.scale = Vector3.ONE * .7; continue
+		var b := BoneAttachment3D.new(); s.add_child(b); b.bone_name = "Bip01 " + P[ad]; b.add_child(x); x.transform = s.get_bone_global_rest(s.find_bone(b.bone_name)).affine_inverse()
 func poz(g: Node3D, kl: String, f: float) -> void:
 	var s: Skeleton3D = g.find_children("*", "Skeleton3D", true, false)[0]; var K: Array = KL[kl]; var i := int(f * K[0]) % int(K[0])
 	for b in AD.size():
@@ -38,7 +55,7 @@ func mimik(s: Skeleton3D, ad: String) -> void:
 func _initialize() -> void: calis()
 func calis() -> void:
 	await process_frame; var a := OS.get_cmdline_user_args(); J = JSON.parse_string(FileAccess.get_file_as_string("res://karakter/yuzler.json")); M = JSON.parse_string(FileAccess.get_file_as_string("res://karakter/mimik.json")); hareket(); print("KLIP ", KL.keys())
-	var L: Array = J.kisi.filter(func(k): return a[2] == "hepsi" or (a[2] == "kadin" and k.cinsiyet == "kadin") or k.ad in a[2].split(",")); var n := L.size(); var kip := a[1]; var kl := (a[3] if a.size() > 3 and a[3] != "" else "dur:0").split(":"); var st := int(a[6]) if a.size() > 6 else (11 if n > 12 else n); var sr := ceili(float(n) / st)
+	var L: Array = J.operator if a[2] == "operator" else J.kisi.filter(func(k): return a[2] == "hepsi" or (a[2] == "kadin" and k.cinsiyet == "kadin") or k.ad in a[2].split(",")); var n := L.size(); var kip := a[1]; var kl := (a[3] if a.size() > 3 and a[3] != "" else "dur:0").split(":"); var st := int(a[6]) if a.size() > 6 else (11 if n > 12 else n); var sr := ceili(float(n) / st)
 	var u := kip.get_slice("=", 1).to_float() if kip.begins_with("uzak") else 0.0; var dx: float = {"tam": .78, "bust": .52, "bas": .30}.get(kip, .8); var dy: float = {"tam": 1.98, "bust": .66, "bas": .36}.get(kip, 2.); var my: float = {"tam": .94, "bust": 1.56, "bas": 1.655}.get(kip, 1.2)
 	var W := dx * st + (.2 if kip == "tam" else 0.); var H := dy; var gw := 2100; root.size = Vector2i(gw, int(gw * H / W)) if u == 0 else Vector2i(1800, 800)
 	var e := Environment.new(); e.background_mode = Environment.BG_COLOR; e.background_color = Color(.16, .18, .20); e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(.62, .70, .82); e.ambient_light_energy = .6; e.tonemap_mode = Environment.TONE_MAPPER_ACES; e.tonemap_exposure = 1.2; e.tonemap_white = 6; e.ssao_enabled = not OS.has_environment("AOYOK")

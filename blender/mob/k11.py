@@ -36,4 +36,4 @@ def maske_3(): # bere bandinin hemen altina kadar tam maske, arkada lastik
     for a,b in zip(H,H[1:]):
         for k in range(4): bm.faces.new((a[k],a[(k+1)%4],b[(k+1)%4],b[k]))
     bmesh.ops.recalc_face_normals(bm,faces=bm.faces); m.ekle('siyah_',bm,0)
-L=[maske_1,maske_2,maske_3]
+L=[] # maske_1..3 artik k15.py'de (bicim bicim); burada yalniz nokta() kullaniliyor

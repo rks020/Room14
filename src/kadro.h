@@ -1,8 +1,8 @@
 #pragma once
 // Kadro: karakter/yuzler.json "kisi" listesindeki askerler. Bir katta ayni kisi iki kez cikmaz; liste biterse en uzun suredir gorulmeyen gelir
 #include "ortak.h"
-struct Kisi{ std::string ad,yuz; int govde=1; bool kadin=false; float boy=1,en=1,perde=1; Color ton[3]={{1,1,1},{1,1,1},{1,1,1}}; /* uniforma, techizat, baslik */ struct Parca{ std::string ad,kemik; Transform3D T; Color renk{1,1,1}; }; std::vector<Parca> donanim; };
-struct Kadro{ static std::vector<Kisi> liste; static bool gercek; /* false: json'da liste yok, yuzlerden kuruldu */ static int tohum; // kayda yazilir: kat sirasi her oyunda baska
+struct Kisi{ std::string ad,yuz; int govde=1; bool kadin=false; float boy=1,en=1,perde=1; Color ton[5]={{1,1,1},{1,1,1},{1,1,1},{1,1,1},{1,1,1}}; /* uniforma, techizat, baslik, maske, yuz */ int rol=0; /* Dusman::Cesit: yalniz operator listesinde */ std::string kask="zirh_kask",kalkan="kalkan"; bool gece=false; Color zirh{1,1,1}; struct Parca{ std::string ad,kemik; Transform3D T; Color renk{1,1,1}; }; std::vector<Parca> donanim; };
+struct Kadro{ static std::vector<Kisi> liste,oper; /* oper: kalkanli ve agir, numarasi OP+sira */ static const int OP=1000; static const Kisi *kim(int n){ return n>=OP&&n-OP<(int)oper.size()?&oper[n-OP]:n>=0&&n<(int)liste.size()?&liste[n]:nullptr; } static bool gercek; /* false: json'da liste yok, yuzlerden kuruldu */ static int tohum; // kayda yazilir: kat sirasi her oyunda baska
   static void yukle_(); static void katBasla(int kat,const std::vector<std::string> &gorulen); // gorulen: kayit noktasindan once olenler
-  static int sec(int cesit,int govde=-1); static void ver(int k); // sec yalniz bakar, ver katta gorulmus sayar
-  static std::vector<int> beklenen(int kat); static std::vector<std::string> olenler(const std::vector<int> &yasayan); static int gorulenSay(); static int tekrar,sesHata; };
+  static int sec(int cesit,int govde=-1); static int secOp(int rol); static int cesitUygun(int cesit); /* o turden gorulmemis kisi kalmadiysa baska tur */ static void ver(int k); // sec yalniz bakar, ver katta gorulmus sayar
+  static std::vector<int> beklenen(int kat); static std::vector<std::string> olenler(const std::vector<int> &yasayan); static int gorulenSay(); static int tekrar,sesHata; struct Ozet{ int dogan=0,gorulen=0,rol[4]={0,0,0,0},maskeAyni=0; /* yasayan iki kosucuda ayni maske */ }; static Ozet simdi,onceki; /* bu katta ve bir onceki kurulusta dogan asker */ static void say(int cesit){ simdi.dogan++; simdi.rol[cesit&3]++; } };
