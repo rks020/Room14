@@ -5,8 +5,9 @@ src=open(K+'/blender/ayar/bombalar.py').read(); ns={'__file__':K+'/blender/ayar/
 TS=1/.0088
 def model(ad): # metre; igne ucu z=0, dugme yukarida. Doner: {dugum: nesne}
     Y=Yap(); f=yazi_resmi('igne',[('OTO-ENJEKTÖR',.30,.24),('TEK DOZ  -  KAS İÇİ',.125,-.02),('UCU DAYA  -  DÜĞMEYE BAS',.095,-.26)])
-    gov=mal('gov',(.50,.52,.50),.44,0,(.26,.27,.26),.35,.45,kus=[(.0700,.0765,(.05,.30,.14)),(.1290,.1345,(.05,.30,.14)),(.1352,.1362,(.06,.06,.06))],yazi=(f,.0125,.1020,.064,(.03,.035,.035)),lekeli=.07)
-    koyu=mal('koyu',(.045,.048,.050),.50,0,(.12,.12,.12),.4,.4); kap=mal('kap',(.62,.17,.015),.42,0,(.70,.36,.16),.4,.4); dug=mal('dug',(.04,.26,.12),.38,0,(.20,.42,.30),.4,.35); cel=mal('cel',(.62,.63,.64),.22,1,None,0,.1); las=mal('las',(.018,.018,.020),.62,0,None,0,.3)
+    ys=bpy.data.scenes['yazi']; [bpy.data.objects.remove(o) for o in list(ys.objects)]; bpy.data.scenes.remove(ys) # yazi egrileri GLB'ye sizmasin
+    gov=mal('gov',(.175,.18,.172),.60,0,(.11,.112,.11),.35,.45,kus=[(.0700,.0765,(.05,.30,.14)),(.1290,.1345,(.05,.30,.14)),(.1352,.1362,(.06,.06,.06))],yazi=(f,.0125,.1020,.064,(.03,.035,.035)),lekeli=.07)
+    koyu=mal('koyu',(.045,.048,.050),.50,0,(.12,.12,.12),.4,.4); kap=mal('kap',(.21,.042,.005),.60,0,(.24,.10,.04),.4,.4); dug=mal('dug',(.04,.26,.12),.38,0,(.20,.42,.30),.4,.35); cel=mal('cel',(.62,.63,.64),.22,1,None,0,.1); las=mal('las',(.018,.018,.020),.62,0,None,0,.3)
     n=40
     Y.torna(koyu,[(.0030,.0140),(.0052,.0142),(.0060,.0160),(.0100,.0245),(.0118,.0262),(.0123,.0275),(.0123,.0315),(.0117,.0322),(.0104,.0322)],n,0) # burun
     for i in range(3): a=i*2*pi_/3+.5; Y.kutu(koyu,(.0117*math.cos(a),.0117*math.sin(a),.0500),(.0016,.0042,.0390),.0005,0,(0,0,math.degrees(a)),1) # hazne kafes cubuklari
@@ -37,7 +38,7 @@ def model(ad): # metre; igne ucu z=0, dugme yukarida. Doner: {dugum: nesne}
             for i in range(nn): bm.faces.new((a[i],a[(i+1)%nn],c[(i+1)%nn],c[i])).smooth=True
         if ad=='sivi': bm.faces.new(H[0][::-1]); bm.faces.new(H[-1])
         me=bpy.data.meshes.new(ad); bm.to_mesh(me); bm.free(); me.materials.append(m); o=bpy.data.objects.new(ad,me); bpy.context.collection.objects.link(o); D[ad]=o
-    duz('sivi',(.05,.62,.16),1,.12,.35,[(.0090,.0325),(.0092,.0330),(.0092,.0600),(.0090,.0605)]); duz('hazne',(.55,.72,.66),.20,.05,0,[(.0104,.0318),(.0108,.0322),(.0108,.0682)])
+    duz('sivi',(.04,.40,.11),1,.12,.06,[(.0090,.0325),(.0092,.0330),(.0092,.0600),(.0090,.0605)]); duz('hazne',(.36,.46,.42),.20,.08,0,[(.0104,.0318),(.0108,.0322),(.0108,.0682)])
     return D
 pi_=math.pi
 def yer():

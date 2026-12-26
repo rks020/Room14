@@ -85,7 +85,7 @@ void Oyun::duzeltTest(float ham){
     bitir(); return; }
   if(dz=="asker"){ askerTest(ham); return; }
   if(dz=="kapi"||dz=="kapiyer"){ kapiTest(ham); return; }
-  if(dz=="lamba"||dz=="nisan"||dz=="igne"||dz=="silahlar"||dz=="kapikir"){ yeniTest(ham); return; }
+  if(dz=="lamba"||dz=="lambakare"||dz=="kirma"||dz=="elisik"||dz=="nisan"||dz=="igne"||dz=="silahlar"||dz=="kapikir"){ yeniTest(ham); return; }
   if(dz=="bomba"){ bombaTest(ham); return; }
   if(dz=="sisfps"){ sisOlcum(ham); return; }
   if(dz=="esya"){ esyaTest(ham); return; }

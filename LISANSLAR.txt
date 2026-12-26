@@ -123,6 +123,12 @@ Surum 0.14 eklemeleri
   Kapi ustu durum isigi, guc dolabi ve yenilenen makineler (oyun/mob)   bu oyun icin Blender'da yapildi (blender/mob/k12.py, k13.py, k14.py)
   chemistry_set ve street_lamp_01 cam dokulari   Poly Haven (CC0) dokularindan uretildi (blender/ayar/cam_dokusu.py)
   Kirik ahsap dokusu (oyun/doku/KirikAhsap_*)   bu oyun icin uretildi (blender/ayar/kirik_ahsap.py)
+  Alti yeni silahin sesi (oyun/ses/silah: tabanca_agir, tabanca_seri, cift_namlu, pompali_oto, tufek_savas, tufek_uclu)   gercek silah kayitlari (kaynak/ses14.py):
+    Free Firearm Sound Library, CC0 1.0           https://github.com/buddingmonkey/FreeFirearmsSFXLibrary   (depodaki LICENSE dosyasi CC0 1.0, 26.12.2026'da bakildi)
+    tabanca_agir 1911 .45; tabanca_seri Bersa .380; cift_namlu Charles Daly + Winchester 12 (12 kalibre); pompali_oto Mossberg 190; tufek_savas Springfield 1917 .30-06; tufek_uclu Savage .300 Blackout
+    sarjor ve surgu sesleri ayni kitapligin 1911, Bersa, Mossberg, PPSh, SKS, Ruger 10/22, Charles Daly, Winchester 12 ve S&W 642 kayitlarindan
+  Igne, lamba ve kapi sesleri (oyun/ses/igne, lamba, kapi)   100-cc0-sfx, 75-cc0-breaking-falling-hit-sfx ve breathing-tired (hepsi CC0, yukarida adi gecti);
+    igne tislamasi, elektrik cizirtisi, ampul ve celik gumburtusu bu oyun icin sentezlendi (kaynak/ses14b.py)
 
 Lisans metinleri bu dosyanin yaninda: godot.txt (Godot, Jolt ve ucuncu taraf bilesenler), godot-cpp-MIT.txt, rocketbox-MIT.txt, barlow-OFL.txt
 CC BY 4.0 metni: https://creativecommons.org/licenses/by/4.0/legalcode
